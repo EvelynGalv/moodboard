@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es-CL"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Benja Hites 33 · Ecosistema digital</title>
+<meta name="description" content="Propuesta: ecosistema digital de Benja Hites 33. Web, modelos 3D y panel de métricas.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Benja Hites 33 · Ecosistema digital">
+<meta property="og:description" content="Más que una web. Un ecosistema.">
+<meta property="og:image" content="/og.jpg"><meta name="theme-color" content="#050505">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="artifact-thumbnail" href="og.jpg">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Anton";src:url(fonts/anton-latin-400-normal.woff2) format("woff2");}
+@font-face{font-family:"Anton";src:url(fonts/anton-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-024F}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-standard-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-ext-standard-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-024F}
+@font-face{font-family:"Space Mono";src:url(fonts/space-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Space Mono";src:url(fonts/space-mono-latin-700-normal.woff2) format("woff2");font-weight:700}
+:root{--k:#0A0A0A;--k2:#141414;--w:#F2F2EE;--r:#FF0A1F;--mut:rgba(255,255,255,.62)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#111}
+body{font-family:"Inter",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--k)}
+.abs{position:absolute}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grid{display:none;position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 239px,rgba(255,255,255,.05) 239px 240px)}
+.grid.l{background:repeating-linear-gradient(90deg,transparent 0 239px,rgba(0,0,0,.06) 239px 240px)}
+.disp{font-family:"Anton";text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.lab{font-family:"Space Mono";font-weight:700;font-size:17px;letter-spacing:.22em;text-transform:uppercase}
+.lab .n{color:var(--r)}
+.body{font-size:25px;line-height:1.5;color:var(--mut)}
+.red{color:var(--r)}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:9px 18px;font-family:"Space Mono";font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.06)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--r);display:block}
+.chip.l{border-color:rgba(0,0,0,.2);color:#111;background:rgba(0,0,0,.04)}
+.glass{position:absolute;overflow:hidden;border-radius:28px;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 100px rgba(0,0,0,.45)}
+.glass>.gbg{position:absolute;width:1920px;height:1080px;max-width:none}
+.glass>.gtint{position:absolute;inset:0;background:rgba(12,12,12,.52)}
+.glass>.gin{position:relative;height:100%}
+.win{position:absolute;display:block;border-radius:12px;overflow:hidden;background:#1c1c1e;text-decoration:none;box-shadow:0 44px 100px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.07)}
+.win .bar{position:relative;height:46px;display:flex;align-items:center;padding:0 16px;background:#2b2b2d;border-bottom:1px solid #111}
+.win .tl{display:flex;gap:8px}.win .tl i{display:block;width:12px;height:12px;border-radius:50%}
+.win .tl i:nth-child(1){background:#ff5f57}.win .tl i:nth-child(2){background:#febc2e}.win .tl i:nth-child(3){background:#28c840}
+.win .nav{display:flex;gap:14px;margin-left:26px;opacity:.55}
+.win .url{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:42%;height:28px;border-radius:7px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:7px;font:500 13px "Inter";color:rgba(255,255,255,.82);white-space:nowrap}
+.win .act{margin-left:auto;display:flex;gap:16px;opacity:.55}
+.win.light .bar{background:#ececec;border-bottom:1px solid #cfcfcf}
+.win.light .url{background:#dedede;color:#333}
+.win img{display:block;width:100%}
+.li{display:flex;gap:16px;align-items:flex-start}
+.li b{font-family:"Space Mono";font-weight:700;color:var(--r);font-size:16px;min-width:32px;margin-top:5px}
+.li div{font-size:22px;line-height:1.45;color:rgba(255,255,255,.82)}
+.foot{position:absolute;left:96px;right:96px;bottom:34px;display:flex;justify-content:space-between;font-family:"Space Mono";font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.foot.l{color:rgba(0,0,0,.4)}
+.frame{position:absolute;inset:48px;border:1px solid rgba(255,255,255,.16);pointer-events:none;z-index:2}
+.frame .c{position:absolute;width:22px;height:22px;border:0 solid #fff}
+.frame .tl{left:-1px;top:-1px;border-width:2px 0 0 2px}.frame .tr{right:-1px;top:-1px;border-width:2px 2px 0 0}
+.frame .bl{left:-1px;bottom:-1px;border-width:0 0 2px 2px}.frame .br{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mono{font-family:"Space Mono";font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.note{font-family:"Space Mono";font-size:14px;letter-spacing:.08em;color:rgba(255,255,255,.5)}
+
+html,body{height:100%;overflow:hidden;background:#050505}
+html.scrollhide,html.scrollhide body{height:auto;overflow-y:auto;overflow-x:hidden}
+html.scrollhide body{min-height:calc(100vh + 240px)}
+html.scrollhide #app{touch-action:pan-y}
+body{cursor:default;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0;overflow:hidden}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;perspective:2200px;transform:translate3d(3%,0,0) scale(.985);
+  transition:opacity 1.1s cubic-bezier(.65,0,.35,1),transform 1.3s cubic-bezier(.65,0,.35,1),visibility 0s 1.3s}
+.slide.from-back{transform:translate3d(-3%,0,0) scale(.985)}
+.slide.active{opacity:1;visibility:visible;transform:none;z-index:2;transition:opacity 1.1s cubic-bezier(.65,0,.35,1),transform 1.3s cubic-bezier(.65,0,.35,1),visibility 0s}
+.slide.leave{transform:translate3d(-3%,0,0) scale(1.015)}
+.slide.leave.back{transform:translate3d(3%,0,0) scale(1.015)}
+
+/* estado inicial de los elementos animables */
+.slide .ln{display:block;overflow:hidden;padding:.09em 0 .05em;margin:-.09em 0 -.05em}
+.slide .ln>.lni{display:block;transform:translateY(112%)}
+.slide [data-a]{opacity:0;transform:translateY(26px)}
+.slide .win{opacity:0;transform:translateY(80px) rotateX(10deg) scale(.95);transform-origin:50% 100%}
+.slide .win img{clip-path:inset(0 0 100% 0)}
+.slide .glass{opacity:0;transform:translateY(46px) scale(.98)}
+.slide .cover{opacity:0}
+.slide .frame{opacity:0}
+.slide .frame .c{transform:scale(0)}
+.slide .grain{opacity:0}
+
+.slide.go .ln>.lni{animation:lineUp 1.05s cubic-bezier(.16,.84,.24,1) both;animation-delay:var(--d)}
+.slide.go [data-a]{animation:fadeUp .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.slide.go .win{animation:winIn 1.25s cubic-bezier(.16,.84,.24,1) both;animation-delay:var(--d)}
+.slide.go .win img{animation:reveal 1.3s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(var(--d) + .45s)}
+.slide.go .glass{animation:glassIn 1.2s cubic-bezier(.16,.84,.24,1) both;animation-delay:var(--d)}
+.slide.go .cover{animation:fade 1.2s both}
+.slide.go .frame{animation:fade 1.4s .2s both}
+.slide.go .frame .c{animation:corner .9s cubic-bezier(.16,.84,.24,1) both;animation-delay:.35s}
+.slide.go .grain{animation:fade 1s .1s both}
+
+@keyframes lineUp{from{transform:translateY(112%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes winIn{from{opacity:0;transform:translateY(80px) rotateX(10deg) scale(.95)}to{opacity:1;transform:none}}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes glassIn{from{opacity:0;transform:translateY(46px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1.14) translate3d(1.2%,.8%,0)}to{transform:scale(1.02)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes corner{from{transform:scale(0)}to{transform:none}}
+@keyframes grain{0%{background-position:0 0}25%{background-position:-60px 40px}50%{background-position:50px -30px}75%{background-position:-20px -70px}100%{background-position:0 0}}
+
+.glass.bf{backdrop-filter:blur(26px) saturate(130%);-webkit-backdrop-filter:blur(26px) saturate(130%);background:rgba(12,12,12,.42)}
+video.loop3d{mix-blend-mode:lighten}
+/* vida en reposo */
+.slide.go .win{animation:winIn 1.25s cubic-bezier(.16,.84,.24,1) both,float 7s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + 1.3s)}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.slide.go .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);transform:translateX(-110%);animation:gl 1.6s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--d) + .5s);pointer-events:none}
+@keyframes gl{to{transform:translateX(110%)}}
+.grain{display:none!important}
+/* microinteracciones */
+.win{transition:scale .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;cursor:pointer}
+.win:hover{scale:1.015;box-shadow:0 70px 140px rgba(0,0,0,.7),0 0 0 1px rgba(255,10,31,.6)}
+.win::after{content:"Abrir ↗";position:absolute;right:18px;top:62px;font:700 15px "Space Mono";letter-spacing:.14em;text-transform:uppercase;
+  background:#FF0A1F;color:#fff;padding:10px 16px;border-radius:999px;opacity:0;translate:0 8px;transition:.35s}
+.win:hover::after{opacity:1;translate:0 0}
+a.glass{transition:translate .4s,border-color .4s}
+a.glass:hover{translate:12px 0;border-color:rgba(255,10,31,.7)}
+a[href]:not(.win):not(.glass){transition:transform .3s,box-shadow .3s}
+a[href]:not(.win):not(.glass):hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(255,10,31,.35)}
+.shine{position:relative;overflow:hidden}
+.shine::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3.6s 1.8s infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+.pulse{animation:pulse 2.4s 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,10,31,.55)}60%{box-shadow:0 0 0 18px rgba(255,10,31,0)}}
+
+/* UI */
+#bar{position:fixed;left:0;top:0;height:3px;background:#FF0A1F;width:0;z-index:20;transition:width .9s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(255,10,31,.8)}
+#ctrl{position:fixed;left:50%;bottom:16px;z-index:20;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;transform:translateX(-50%);
+  background:rgba(28,28,30,.5);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  border:.5px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.28);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+#ctrl.hide{opacity:0;transform:translate(-50%,8px);pointer-events:none}
+#ctrl button{all:unset;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.88);cursor:pointer;transition:background .2s,color .2s}
+#ctrl button:hover{background:rgba(255,255,255,.14);color:#fff}
+#ctrl button:active{background:rgba(255,255,255,.22)}
+#ctrl .sep{width:.5px;height:14px;background:rgba(255,255,255,.18);margin:0 2px}
+#count{display:none}
+@media (pointer:fine){#hint{display:none!important}}
+#hint{white-space:nowrap;position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:20;font:700 12px "Space Mono";letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7);
+  padding:12px 20px;border-radius:999px;background:rgba(20,20,20,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);transition:opacity .8s}
+#hint.off{opacity:0;pointer-events:none}
+#loader{position:fixed;inset:0;z-index:50;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .9s .2s,visibility 0s 1.1s}
+#loader.done{opacity:0;visibility:hidden}
+#loader img{height:64px;animation:breathe 2s infinite}
+#loader .track{width:260px;height:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#loader .fill{height:100%;width:0;background:#FF0A1F;transition:width .3s}
+#loader .pct{font:700 12px "Space Mono";letter-spacing:.3em;color:rgba(255,255,255,.55)}
+@keyframes breathe{50%{opacity:.55}}
+.slide{width:auto;height:auto}
+.slide>.inner{position:absolute;top:0;left:50%;width:1920px;height:1080px;margin-left:-960px}
+.glass>.gbg{object-fit:cover}
+#app{position:fixed;left:0;top:0;width:100vw;height:100vh;transform-origin:0 0;overflow:hidden;touch-action:none;background:#050505}
+#bd{position:absolute;inset:-60px;background:#0A0A0A center/cover no-repeat;filter:blur(30px) brightness(.42) saturate(1.15);transition:opacity .8s ease}
+#rotnote{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .45s ease;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+#rotnote.hidden{opacity:0;pointer-events:none}
+#rotnote .card{width:300px;border-radius:16px;background:rgba(38,38,40,.8);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);text-align:center;color:#fff;overflow:hidden;transition:transform .5s cubic-bezier(.2,.9,.3,1.15);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#rotnote.hidden .card{transform:scale(1.08)}
+#rotnote .ico{margin:24px auto 8px;width:58px;height:58px;display:grid;place-items:center}
+#rotnote .ico svg{animation:rotph 2.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes rotph{0%,18%{transform:rotate(0)}42%,72%{transform:rotate(-90deg)}96%,100%{transform:rotate(0)}}
+#rotnote h3{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:2px 18px 6px}
+#rotnote p{font-size:13px;line-height:1.4;color:rgba(255,255,255,.75);margin:0 18px 18px}
+#rotnote p b,#rotnote li b{color:#fff;font-weight:600}
+#rotnote ol{list-style:none;counter-reset:st;text-align:left;margin:0 18px 18px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06)}
+#rotnote li{counter-increment:st;position:relative;padding-left:26px;font-size:13px;line-height:1.38;color:rgba(255,255,255,.78)}
+#rotnote li+li{margin-top:9px}
+#rotnote li::before{content:counter(st);position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#0A84FF;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+#rotnote button{color:rgba(255,255,255,.6)!important;font-weight:500!important;font-size:15px!important}
+#rotnote button{all:unset;display:block;width:100%;padding:13px 0;border-top:.5px solid rgba(255,255,255,.18);color:#0A84FF;font-size:17px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rotnote button:active{background:rgba(255,255,255,.08)}
+@media (pointer:coarse){#ctrl{display:none}#hint{font-size:11px}}
+html,body{overscroll-behavior:none}
+@media (prefers-reduced-motion:reduce){.slide *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div id="loader"><img src="a/logo_bh.webp" alt="Benja Hites 33"><div class="track"><div class="fill"></div></div><div class="pct">0%</div></div>
+<div id="rotnote" class="hidden" role="dialog" aria-modal="true" aria-labelledby="rnt"><div class="card">
+<div class="ico"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="12" y="4" width="16" height="32" rx="4"/><path d="M18 31.5h4"/></svg></div>
+<h3 id="rnt">Gira tu teléfono</h3>
+<p>Esta presentación se ve en horizontal y a pantalla completa. Si al girarlo la pantalla no cambia:</p>
+<ol id="rnsteps"></ol>
+<button id="rotok">Ver en vertical</button></div></div>
+<div id="app"><div id="bd"></div>
+<div id="bar"></div>
+<div id="stage"><div id="deck"><section class="slide">
+  <img class="cover" src="a/p_neon_169.webp" alt="" style="object-position:50% 40%">
+  <div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%),linear-gradient(0deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,0) 50%)"></div>
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+  <img class="abs" src="a/logo_bh.webp" alt="" style="left:96px;top:96px;height:64px">
+  <div class="abs" style="right:96px;top:104px;text-align:right"><span class="mono" style="">N°33 — Propuesta 2026</span></div>
+  <h1 class="abs disp" style="left:96px;bottom:170px;font-size:150px">Más que una web.<br><span class="red">Un ecosistema.</span></h1>
+  <div class="abs" style="left:96px;bottom:96px"><span class="mono" style="">Web + panel de métricas</span></div>
+  <div class="abs" style="right:96px;bottom:90px;display:flex;align-items:center;gap:12px"><img src="a/ormiga_white.webp" alt="" style="height:26px"><span class="mono" style="">Ormiga Partner</span></div>
+</section><section class="slide">
+  <img class="cover" src="a/p_sunset_169.webp" alt="" style="object-position:60% 50%">
+  <div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.45) 50%,rgba(0,0,0,.05) 80%)"></div>
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+  <div class="abs" style="left:96px;top:104px"><span class="mono" style=""><span class="red">01</span> — Punto de partida</span></div>
+  <h2 class="abs disp" style="left:96px;top:300px;font-size:124px">Compite al<br>máximo nivel.<br><span class="red">Su web también.</span></h2>
+  <div class="abs" style="left:52px;bottom:104px;display:flex"><div style="padding:0 44px;border-left:1px solid rgba(255,255,255,.25)"><div class="mono" style="color:rgba(255,255,255,.5)">Nürburgring 24H</div><div class="disp" style="font-size:40px;margin-top:10px">P1</div></div><div style="padding:0 44px;border-left:1px solid rgba(255,255,255,.25)"><div class="mono" style="color:rgba(255,255,255,.5)">Equipo</div><div class="disp" style="font-size:40px;margin-top:10px">Black Falcon</div></div><div style="padding:0 44px;border-left:1px solid rgba(255,255,255,.25)"><div class="mono" style="color:rgba(255,255,255,.5)">Categoría</div><div class="disp" style="font-size:40px;margin-top:10px">GT3 Cup2</div></div></div>
+  
+</section><section class="slide">
+  <img class="cover" src="a/p_fans_169.webp" alt="">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.55) 100%)"></div>
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+  <div class="abs" style="left:96px;top:104px"><span class="mono" style=""><span class="red">02</span> — Para quién</span></div>
+  <h2 class="abs disp" style="left:96px;top:170px;font-size:112px">Cuatro públicos.<br><span class="red">Un ecosistema.</span></h2>
+  <div class="glass" data-bg="a/p_fans_blur.webp" style="left:96px;bottom:96px;width:1728px;height:240px"><div class="gin" style="display:flex"><div style="flex:1;padding:38px 40px;"><div class="mono red">01</div><div class="disp" style="font-size:54px;margin-top:16px">Equipo</div><p style="font-size:20px;line-height:1.4;color:rgba(255,255,255,.75);margin-top:12px">Reúne y envía la info sin rehacerla.</p></div><div style="flex:1;padding:38px 40px;border-left:1px solid rgba(255,255,255,.14);"><div class="mono red">02</div><div class="disp" style="font-size:54px;margin-top:16px">Partners</div><p style="font-size:20px;line-height:1.4;color:rgba(255,255,255,.75);margin-top:12px">Ven un proyecto listo para sumarse.</p></div><div style="flex:1;padding:38px 40px;border-left:1px solid rgba(255,255,255,.14);"><div class="mono red">03</div><div class="disp" style="font-size:54px;margin-top:16px">Medios</div><p style="font-size:20px;line-height:1.4;color:rgba(255,255,255,.75);margin-top:12px">Encuentran todo actualizado.</p></div><div style="flex:1;padding:38px 40px;border-left:1px solid rgba(255,255,255,.14);"><div class="mono red">04</div><div class="disp" style="font-size:54px;margin-top:16px">Comunidad</div><p style="font-size:20px;line-height:1.4;color:rgba(255,255,255,.75);margin-top:12px">Saben cuándo y dónde corre.</p></div></div></div>
+  
+</section><section class="slide">
+  <img class="cover" src="a/p_helmet_side_169.webp" alt="">
+  <div class="abs" style="inset:0;background:rgba(0,0,0,.6)"></div>
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+  <div class="abs" style="left:96px;top:104px"><span class="mono" style=""><span class="red">03</span> — Arquitectura</span></div>
+  
+  <h2 class="abs disp" style="left:96px;top:170px;font-size:104px">8 piezas. <span class="red">3 objetivos.</span></h2>
+  <div class="glass" data-bg="a/p_helmet_side_blur.webp" style="left:96px;top:400px;width:564px;height:440px"><div class="gin" style="padding:36px 40px;display:flex;flex-direction:column">
+      <div class="mono"><span class="red">01</span>&nbsp;&nbsp;Partners</div>
+      <div class="disp" style="font-size:60px;margin:18px 0 24px">Atraer marcas</div>
+      <div style="font-size:25px;font-weight:500;padding:13px 0;border-top:1px solid rgba(255,255,255,.12)">Partners</div><div style="font-size:25px;font-weight:500;padding:13px 0;border-top:1px solid rgba(255,255,255,.12)">Black Falcon</div><div style="font-size:25px;font-weight:500;padding:13px 0;border-top:1px solid rgba(255,255,255,.12)">Panel de métricas</div>
+      <p style="margin-top:auto;font-size:18px;color:rgba(255,255,255,.62)">Que una marca quiera sumarse al 33.</p></div></div><div class="glass" data-bg="a/p_helmet_side_blur.webp" style="left:684px;top:400px;width:564px;height:440px"><div class="gin" style="padding:36px 40px;display:flex;flex-direction:column">
+      <div class="mono"><span class="red">02</span>&nbsp;&nbsp;Medios</div>
+      <div class="disp" style="font-size:60px;margin:18px 0 24px">Informar</div>
+      <div style="font-size:25px;font-weight:500;padding:13px 0;border-top:1px solid rgba(255,255,255,.12)">Prensa</div><div style="font-size:25px;font-weight:500;padding:13px 0;border-top:1px solid rgba(255,255,255,.12)">24 Horas de Nürburgring</div><div style="font-size:25px;font-weight:500;padding:13px 0;border-top:1px solid rgba(255,255,255,.12)">Vitrina</div>
+      <p style="margin-top:auto;font-size:18px;color:rgba(255,255,255,.62)">Que la prensa tenga todo, al día.</p></div></div><div class="glass" data-bg="a/p_helmet_side_blur.webp" style="left:1272px;top:400px;width:564px;height:440px"><div class="gin" style="padding:36px 40px;display:flex;flex-direction:column">
+      <div class="mono"><span class="red">03</span>&nbsp;&nbsp;Comunidad</div>
+      <div class="disp" style="font-size:60px;margin:18px 0 24px">Conectar</div>
+      <div style="font-size:25px;font-weight:500;padding:13px 0;border-top:1px solid rgba(255,255,255,.12)">Inicio</div><div style="font-size:25px;font-weight:500;padding:13px 0;border-top:1px solid rgba(255,255,255,.12)">Carreras</div>
+      <p style="margin-top:auto;font-size:18px;color:rgba(255,255,255,.62)">Que los fans sepan cuándo y dónde corre.</p></div></div>
+  <div class="abs" style="left:96px;top:872px;width:1728px;display:flex;align-items:center;gap:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.22)">
+    <span class="mono"><span class="red">Base</span>&nbsp;&nbsp;Equipo</span>
+    <span style="font-size:22px;color:rgba(255,255,255,.85)">Formularios y métricas en un solo lugar: menos tiempo armando información, más tiempo en la pista.</span>
+  </div>
+</section><section class="slide"><div class="grid"></div>
+  <div class="abs" style="left:96px;top:96px;width:600px">
+    <div class="lab"><span class="n">04</span> · Inicio</div>
+    <div class="note" style="margin-top:10px">benja-hites.vercel.app</div>
+    <h2 class="disp" style="font-size:88px;margin-top:30px">La primera impresión.</h2>
+    <p class="body" style="margin-top:26px;font-size:23px;color:#fff">En segundos, cualquiera entiende quién es Benjamín: el piloto, el 33, sus resultados y su próxima carrera.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:34px"><div class="li"><b>01</b><div>Hero con identidad propia y movimiento.</div></div><div class="li"><b>02</b><div>Línea de tiempo e historial «Las que no viste» con fechas y posiciones.</div></div><div class="li"><b>03</b><div>Accesos directos a partners, prensa, carreras y redes.</div></div></div>
+  </div>
+  <div class="abs" style="left:96px;bottom:96px"><span class="mono" style="font-size:14px;color:rgba(255,255,255,.6)"><span class="red">Para</span>&nbsp;&nbsp;Partners · Medios · Comunidad</span></div>
+  <a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/" style="left:790px;top:110px;width:1040px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_home.webp" alt=""></a><a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/" style="left:1010px;top:600px;width:830px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_historial.webp" alt=""></a>
+  <div class="foot"><span></span><span></span><span></span></div>
+</section><section class="slide"><div class="grid"></div>
+  <div class="abs" style="left:96px;top:96px;width:600px">
+    <div class="lab"><span class="n">05</span> · Carreras</div>
+    <div class="note" style="margin-top:10px">/carreras</div>
+    <h2 class="disp" style="font-size:88px;margin-top:30px">Siempre al día.</h2>
+    <p class="body" style="margin-top:26px;font-size:23px;color:#fff">La comunidad sabe cuándo corre, dónde y cómo le fue, sin depender de que alguien lo publique en redes.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:34px"><div class="li"><b>01</b><div>Temporada «vuelta a vuelta», de los karts a las 24 Horas.</div></div><div class="li"><b>02</b><div>Cuenta regresiva a la próxima carrera y botón para agregarla al calendario.</div></div><div class="li"><b>03</b><div>Historial de resultados para medios y fans.</div></div></div>
+  </div>
+  <div class="abs" style="left:96px;bottom:96px"><span class="mono" style="font-size:14px;color:rgba(255,255,255,.6)"><span class="red">Para</span>&nbsp;&nbsp;Medios · Comunidad</span></div>
+  <a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/carreras" style="left:790px;top:110px;width:1040px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_carreras.webp" alt=""></a><a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/carreras" style="left:1010px;top:600px;width:830px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_proxima.webp" alt=""></a>
+  <div class="foot"><span></span><span></span><span></span></div>
+</section><section class="slide">
+  <video class="cover vbg" src="v/v_flag.mp4" poster="a/v_flag_poster.webp" muted loop playsinline preload="auto"></video>
+  <div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 38%,rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 40%)"></div>
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+  <div class="abs" style="left:96px;top:104px"><span class="mono" style=""><span class="red">06</span> — El activo más fuerte</span></div>
+  
+  <h2 class="abs disp" style="left:96px;top:190px;font-size:118px">Un chileno,<br>primero en el<br><span class="red">Infierno Verde.</span></h2>
+  <div class="abs" style="left:96px;top:600px"><span class="mono" style="">24 Horas de Nürburgring · 2026 · GT3 Cup2 · P1</span></div>
+  <p class="abs" style="left:96px;top:650px;width:640px;font-size:24px;line-height:1.45;color:rgba(255,255,255,.82)">La web pone este logro al centro: es lo que abre conversaciones con marcas y medios.</p>
+  <div class="glass" data-bg="a/p_casco33_blur.webp" style="left:96px;bottom:96px;width:1728px;height:150px"><div class="gin" style="display:flex"><div style="flex:1;padding:34px 40px;"><div class="mono red">Partners</div><div style="font-size:26px;font-weight:500;margin-top:12px">Su marca, junto a un ganador.</div></div><div style="flex:1;padding:34px 40px;border-left:1px solid rgba(255,255,255,.14);"><div class="mono red">Medios</div><div style="font-size:26px;font-weight:500;margin-top:12px">Una historia lista para contar.</div></div><div style="flex:1;padding:34px 40px;border-left:1px solid rgba(255,255,255,.14);"><div class="mono red">Comunidad</div><div style="font-size:26px;font-weight:500;margin-top:12px">Un chileno en lo más alto.</div></div></div></div>
+</section><section class="slide"><img class="cover" src="a/p_sunset_blur.webp" alt=""><div class="abs" style="inset:0;background:rgba(10,10,10,.72)"></div><div class="grid"></div>
+  <div class="abs" style="left:96px;top:96px;width:600px">
+    <div class="lab"><span class="n">06</span> · 24 Horas de Nürburgring</div>
+    <div class="note" style="margin-top:10px">/carreras/nurburgring</div>
+    <h2 class="disp" style="font-size:88px;margin-top:30px">El logro, con página propia.</h2>
+    <p class="body" style="margin-top:26px;font-size:23px;color:#fff">La victoria más importante se transforma en un caso que se comparte con un link: ideal para medios y para abrir conversaciones con marcas.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:34px"><div class="li"><b>01</b><div>Ficha de la carrera: fecha, categoría y posición (GT3 Cup2 · P1).</div></div><div class="li"><b>02</b><div>El circuito del «Infierno Verde» como protagonista.</div></div><div class="li"><b>03</b><div>Galería «Lo que no viste de Nürburgring».</div></div></div>
+  </div>
+  <div class="abs" style="left:96px;bottom:96px"><span class="mono" style="font-size:14px;color:rgba(255,255,255,.6)"><span class="red">Para</span>&nbsp;&nbsp;Partners · Medios · Comunidad</span></div>
+  <a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/carreras/nurburgring" style="left:760px;top:250px;width:1080px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_nurburgring.webp" alt=""></a>
+  <div class="foot"><span></span><span></span><span></span></div>
+</section><section class="slide"><div class="grid"></div>
+  <div class="abs" style="left:96px;top:96px;width:600px">
+    <div class="lab"><span class="n">07</span> · Partners</div>
+    <div class="note" style="margin-top:10px">/partners</div>
+    <h2 class="disp" style="font-size:88px;margin-top:30px">Una puerta para las marcas.</h2>
+    <p class="body" style="margin-top:26px;font-size:23px;color:#fff">Que una marca vea un proyecto serio, con vitrina para su logo y un camino claro para sumarse al 33.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:34px"><div class="li"><b>01</b><div>Doble entrada: «Ser partner» y «Ver partners».</div></div><div class="li"><b>02</b><div>Las marcas que ya corren con el 33, como prueba social.</div></div><div class="li"><b>03</b><div>Casco 3D con la marca del partner en primer plano.</div></div></div>
+  </div>
+  <div class="abs" style="left:96px;bottom:96px"><span class="mono" style="font-size:14px;color:rgba(255,255,255,.6)"><span class="red">Para</span>&nbsp;&nbsp;Equipo · Partners</span></div>
+  <a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/partners" style="left:790px;top:110px;width:1040px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_partners.webp" alt=""></a><a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/partners" style="left:1010px;top:600px;width:830px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_partners_marcas.webp" alt=""></a>
+  <div class="foot"><span></span><span></span><span></span></div>
+</section><section class="slide" style="background:var(--w);color:#111"><div class="grid l"></div>
+  <div class="abs" style="left:96px;top:96px;width:620px">
+    <div class="lab" style="color:#111"><span class="n">07</span> · Partners</div>
+    <h2 class="disp" style="font-size:88px;margin-top:30px">Del interés<br>al contacto.</h2>
+    <p class="body" style="margin-top:26px;font-size:23px;color:#333">El mensaje convence y el formulario convierte. Cada marca interesada llega al equipo con nombre, empresa y correo, sin perderse en un DM.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:34px">
+      <div class="li"><b>01</b><div style="color:#222">Un argumento claro: el primer chileno con licencia FIA para competir al máximo nivel.</div></div>
+      <div class="li"><b>02</b><div style="color:#222">Formulario «Súmate al equipo» con los datos que el equipo necesita.</div></div>
+      <div class="li"><b>03</b><div style="color:#222">Cada paso se mide en el panel: quién ve, quién entra, quién escribe.</div></div>
+    </div>
+  </div>
+  <div class="abs" style="left:96px;bottom:96px"><span class="mono" style="font-size:14px;color:rgba(0,0,0,.6)"><span class="red">Para</span>&nbsp;&nbsp;Equipo · Partners</span></div>
+  <a target="_blank" rel="noopener" class="win light" href="https://benja-hites.vercel.app/partners" style="left:790px;top:110px;width:1040px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#333"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#333"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#333;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#333"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#333"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#333"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_partners_claim.webp" alt=""></a>
+  <a target="_blank" rel="noopener" class="win light" href="https://benja-hites.vercel.app/partners" style="left:1010px;top:600px;width:830px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#333"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#333"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#333;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#333"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#333"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#333"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_partners_form.webp" alt=""></a>
+  <div class="foot l"><span></span><span></span><span></span></div>
+</section><section class="slide">
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse 34% 42% at 24% 64%,rgba(255,10,31,.10),transparent 70%)"></div>
+  <div class="abs" style="left:96px;top:96px;width:1700px">
+    <div class="lab"><span class="n">07</span> · Partners en 3D</div>
+    <h2 class="disp" style="font-size:96px;margin-top:28px">Su marca, <span class="red">en el 33.</span></h2>
+    <p style="margin-top:22px;font-size:25px;color:rgba(255,255,255,.8)">Cada nuevo partner aparece en el casco y en el auto, dentro de la web.</p>
+  </div>
+  <video class="m3d loop3d" src="v/helmet.mp4" poster="a/helmet_poster.webp" muted loop playsinline preload="auto" style="position:absolute;left:96px;top:330px;width:840px;height:710px;object-fit:contain"></video>
+  <video data-vid class="loop3d" src="v/porsche.mp4" poster="a/porsche_poster.webp" muted loop playsinline preload="auto" style="position:absolute;left:960px;top:360px;width:900px;height:533px;object-fit:cover"></video>
+  <div class="abs" style="left:96px;top:980px"><span class="mono" style=""><span class="red">Casco 3D</span>&nbsp;&nbsp;Interactivo en la web</span></div>
+  <div class="abs" style="left:990px;top:930px"><span class="mono" style=""><span class="red">Porsche #900</span>&nbsp;&nbsp;Modelo 3D en la web</span></div>
+  <div class="foot"><span></span><span></span><span></span></div>
+</section><section class="slide"><div class="grid"></div>
+  <div class="abs" style="left:96px;top:96px;width:600px">
+    <div class="lab"><span class="n">08</span> · Prensa</div>
+    <div class="note" style="margin-top:10px">/blog</div>
+    <h2 class="disp" style="font-size:88px;margin-top:30px">Todo listo para publicar.</h2>
+    <p class="body" style="margin-top:26px;font-size:23px;color:#fff">Los medios encuentran notas, resultados y comunicados actualizados, y piden entrevistas o acreditaciones por un canal ordenado.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:34px"><div class="li"><b>01</b><div>Sala de prensa con la nota destacada del momento.</div></div><div class="li"><b>02</b><div>Últimas noticias filtrables por categoría y fecha.</div></div><div class="li"><b>03</b><div>Contacto de prensa: entrevista, acreditación o información.</div></div></div>
+  </div>
+  <div class="abs" style="left:96px;bottom:96px"><span class="mono" style="font-size:14px;color:rgba(255,255,255,.6)"><span class="red">Para</span>&nbsp;&nbsp;Equipo · Medios</span></div>
+  <a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/blog" style="left:790px;top:100px;width:760px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_prensa.webp" alt=""></a><a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/blog" style="left:1080px;top:330px;width:760px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_noticias.webp" alt=""></a><a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/blog" style="left:900px;top:640px;width:760px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_prensa_form.webp" alt=""></a>
+  <div class="foot"><span></span><span></span><span></span></div>
+</section><section class="slide"><div class="grid"></div>
+  <div class="abs" style="left:96px;top:96px;width:1700px">
+    <div class="lab"><span class="n">09</span> · Vitrina y Black Falcon</div>
+    <h2 class="disp" style="font-size:96px;margin-top:28px">Trayectoria y respaldo, <span class="red">a la vista.</span></h2>
+  </div>
+  <a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/vitrina" style="left:96px;top:320px;width:840px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_vitrina.webp" alt=""></a>
+  <a target="_blank" rel="noopener" class="win" href="https://benja-hites.vercel.app/black-falcon" style="left:984px;top:320px;width:840px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites.vercel.app</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/web_bf.webp" alt=""></a>
+  <div class="abs" style="left:96px;top:830px;width:840px"><div class="disp" style="font-size:40px">Vitrina</div><p style="font-size:21px;line-height:1.45;color:rgba(255,255,255,.75);margin-top:10px">Los trofeos como prueba de una carrera que viene de lejos.</p><div style="margin-top:16px"><span class="mono" style="font-size:14px;color:rgba(255,255,255,.6)"><span class="red">Para</span>&nbsp;&nbsp;Partners · Medios</span></div></div>
+  <div class="abs" style="left:984px;top:830px;width:840px"><div class="disp" style="font-size:40px">Black Falcon</div><p style="font-size:21px;line-height:1.45;color:rgba(255,255,255,.75);margin-top:10px">El equipo profesional detrás del 33, con sus pilotos y sus marcas.</p><div style="margin-top:16px"><span class="mono" style="font-size:14px;color:rgba(255,255,255,.6)"><span class="red">Para</span>&nbsp;&nbsp;Partners · Medios</span></div></div>
+  <div class="foot"><span></span><span></span><span></span></div>
+</section><section class="slide">
+  <img class="cover" src="a/p_track_rail_blur.webp" alt=""><div class="abs" style="inset:0;background:rgba(8,8,8,.66)"></div><div class="grid"></div>
+  <div class="abs" style="left:96px;top:96px;width:780px">
+    <div class="lab"><span class="n">10</span> · Procesos del equipo</div>
+    <h2 class="disp" style="font-size:118px;margin-top:30px">Menos correos.<br><span class="red">Más pista.</span></h2>
+    <p class="body" style="margin-top:30px;color:rgba(255,255,255,.85)">En vez de armar un dossier distinto para cada marca o periodista, el equipo envía un link. La información ya está reunida, actualizada y presentada con la imagen del 33.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:36px"><div class="li"><b>01</b><div>Un solo lugar para calendario, resultados, notas y marcas.</div></div><div class="li"><b>02</b><div>Formularios que llegan con los datos que el equipo necesita.</div></div><div class="li"><b>03</b><div>Actualizar una vez y que todos lo vean.</div></div></div>
+  </div>
+  <a target="_blank" rel="noopener" href="https://benja-hites.vercel.app/partners" class="glass" data-bg="a/p_track_rail_blur.webp" style="left:960px;top:330px;width:864px;height:136px;display:block;color:#fff;text-decoration:none">
+      <div class="gin" style="padding:26px 36px;display:flex;align-items:center;gap:28px">
+        <div class="mono red" style="width:40px">01</div>
+        <div style="flex:1"><div class="disp" style="font-size:36px">Para enviar a una marca</div><div style="font-size:19px;color:rgba(255,255,255,.7);margin-top:6px">Propuesta, marcas actuales y formulario de contacto.</div></div>
+        <div class="mono" style="font-size:14px">/partners&nbsp;&nbsp;↗</div>
+      </div></a><a target="_blank" rel="noopener" href="https://benja-hites.vercel.app/blog" class="glass" data-bg="a/p_track_rail_blur.webp" style="left:960px;top:490px;width:864px;height:136px;display:block;color:#fff;text-decoration:none">
+      <div class="gin" style="padding:26px 36px;display:flex;align-items:center;gap:28px">
+        <div class="mono red" style="width:40px">02</div>
+        <div style="flex:1"><div class="disp" style="font-size:36px">Para enviar a un periodista</div><div style="font-size:19px;color:rgba(255,255,255,.7);margin-top:6px">Notas, resultados y solicitud de entrevista o acreditación.</div></div>
+        <div class="mono" style="font-size:14px">/blog&nbsp;&nbsp;↗</div>
+      </div></a><a target="_blank" rel="noopener" href="https://benja-hites.vercel.app/carreras" class="glass" data-bg="a/p_track_rail_blur.webp" style="left:960px;top:650px;width:864px;height:136px;display:block;color:#fff;text-decoration:none">
+      <div class="gin" style="padding:26px 36px;display:flex;align-items:center;gap:28px">
+        <div class="mono red" style="width:40px">03</div>
+        <div style="flex:1"><div class="disp" style="font-size:36px">Para la comunidad</div><div style="font-size:19px;color:rgba(255,255,255,.7);margin-top:6px">Próxima carrera, calendario y resultados.</div></div>
+        <div class="mono" style="font-size:14px">/carreras&nbsp;&nbsp;↗</div>
+      </div></a><a target="_blank" rel="noopener" href="https://benja-hites.vercel.app/carreras/nurburgring" class="glass" data-bg="a/p_track_rail_blur.webp" style="left:960px;top:810px;width:864px;height:136px;display:block;color:#fff;text-decoration:none">
+      <div class="gin" style="padding:26px 36px;display:flex;align-items:center;gap:28px">
+        <div class="mono red" style="width:40px">04</div>
+        <div style="flex:1"><div class="disp" style="font-size:36px">Para presentar el logro</div><div style="font-size:19px;color:rgba(255,255,255,.7);margin-top:6px">La victoria en las 24 Horas, lista para compartir.</div></div>
+        <div class="mono" style="font-size:14px">/carreras/nurburgring&nbsp;&nbsp;↗</div>
+      </div></a>
+  <div class="foot"><span></span><span></span><span></span></div>
+</section><section class="slide">
+  <img class="cover" src="a/p_grandstand_169.webp" alt="" style="object-position:30% 50%">
+  <div class="abs" style="inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 50%,rgba(0,0,0,.2) 100%)"></div>
+  <div class="abs" style="left:96px;bottom:150px;width:1500px">
+    <div class="lab"><span class="n">11</span> · Métricas</div>
+    <h2 class="disp" style="font-size:150px;margin-top:28px">La audiencia,<br><span class="red">ahora en números.</span></h2>
+    <p class="body" style="margin-top:30px;max-width:1100px;color:rgba(255,255,255,.88)">Un panel propio que convierte la audiencia en argumento comercial.</p>
+  </div>
+  <div class="foot"><span></span><span>Panel con datos de ejemplo · la web aún no se lanza</span><span></span></div>
+</section><section class="slide">
+  <div class="abs" style="left:96px;top:96px;width:560px">
+    <div class="lab"><span class="n">12</span> · Panel de métricas</div>
+    <h2 class="disp" style="font-size:92px;margin-top:30px">Todo, de un vistazo.</h2>
+    <p style="margin-top:26px;font-size:26px;line-height:1.4;color:rgba(255,255,255,.8)">Lo esencial de la web en una pantalla.</p>
+  </div>
+  <div class="abs" style="left:96px;top:820px;width:540px;border-top:2px solid var(--r);padding-top:20px">
+    <div class="mono red" style="font-size:13px">Frente a un partner</div><p style="font-size:24px;line-height:1.4;margin-top:10px">Alcance real, no estimado.</p>
+  </div>
+  <a target="_blank" rel="noopener" class="win" href="https://benja-hites-analiticas.ormiga.workers.dev/" style="left:720px;top:110px;width:1120px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites-analiticas.ormiga.workers.dev</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/m_resumen.webp" alt=""></a><a target="_blank" rel="noopener" class="win" href="https://benja-hites-analiticas.ormiga.workers.dev/en-vivo" style="left:1080px;top:620px;width:760px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites-analiticas.ormiga.workers.dev</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/m_envivo.webp" alt=""></a>
+  <div class="foot"><span></span><span>Datos de ejemplo</span><span></span></div>
+</section><section class="slide">
+  <div class="abs" style="left:96px;top:96px;width:560px">
+    <div class="lab"><span class="n">13</span> · Panel de métricas</div>
+    <h2 class="disp" style="font-size:92px;margin-top:30px">A quién le habla el 33.</h2>
+    <p style="margin-top:26px;font-size:26px;line-height:1.4;color:rgba(255,255,255,.8)">Quiénes son, desde dónde entran y cuándo.</p>
+  </div>
+  <div class="abs" style="left:96px;top:820px;width:540px;border-top:2px solid var(--r);padding-top:20px">
+    <div class="mono red" style="font-size:13px">Frente a un partner</div><p style="font-size:24px;line-height:1.4;margin-top:10px">Los mercados y horarios donde estará su marca.</p>
+  </div>
+  <a target="_blank" rel="noopener" class="win" href="https://benja-hites-analiticas.ormiga.workers.dev/audiencia" style="left:720px;top:110px;width:1120px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites-analiticas.ormiga.workers.dev</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/m_audiencia2.webp" alt=""></a><a target="_blank" rel="noopener" class="win" href="https://benja-hites-analiticas.ormiga.workers.dev/audiencia" style="left:1080px;top:620px;width:760px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites-analiticas.ormiga.workers.dev</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/m_audiencia.webp" alt=""></a>
+  <div class="foot"><span></span><span>Datos de ejemplo</span><span></span></div>
+</section><section class="slide">
+  <div class="abs" style="left:96px;top:96px;width:560px">
+    <div class="lab"><span class="n">14</span> · Panel de métricas</div>
+    <h2 class="disp" style="font-size:92px;margin-top:30px">El embudo de partners.</h2>
+    <p style="margin-top:26px;font-size:26px;line-height:1.4;color:rgba(255,255,255,.8)">De la visita al formulario enviado, paso a paso.</p>
+  </div>
+  <div class="abs" style="left:96px;top:820px;width:540px;border-top:2px solid var(--r);padding-top:20px">
+    <div class="mono red" style="font-size:13px">Frente a un partner</div><p style="font-size:24px;line-height:1.4;margin-top:10px">Dónde se pierden las marcas y cómo cerrar más acuerdos.</p>
+  </div>
+  <a target="_blank" rel="noopener" class="win" href="https://benja-hites-analiticas.ormiga.workers.dev/partners" style="left:720px;top:110px;width:1120px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites-analiticas.ormiga.workers.dev</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/m_partners.webp" alt=""></a><a target="_blank" rel="noopener" class="win" href="https://benja-hites-analiticas.ormiga.workers.dev/adquisicion" style="left:1080px;top:620px;width:760px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites-analiticas.ormiga.workers.dev</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/m_adquisicion.webp" alt=""></a>
+  <div class="foot"><span></span><span>Datos de ejemplo</span><span></span></div>
+</section><section class="slide">
+  <div class="abs" style="left:96px;top:96px;width:560px">
+    <div class="lab"><span class="n">15</span> · Panel de métricas</div>
+    <h2 class="disp" style="font-size:92px;margin-top:30px">Qué se lee y qué mueve.</h2>
+    <p style="margin-top:26px;font-size:26px;line-height:1.4;color:rgba(255,255,255,.8)">Qué atrae y cuánto empuja la web a sus redes.</p>
+  </div>
+  <div class="abs" style="left:96px;top:820px;width:540px;border-top:2px solid var(--r);padding-top:20px">
+    <div class="mono red" style="font-size:13px">Frente a un partner</div><p style="font-size:24px;line-height:1.4;margin-top:10px">Qué contenido potenciar junto a su marca.</p>
+  </div>
+  <a target="_blank" rel="noopener" class="win" href="https://benja-hites-analiticas.ormiga.workers.dev/contenido" style="left:720px;top:110px;width:1120px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites-analiticas.ormiga.workers.dev</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/m_contenido.webp" alt=""></a><a target="_blank" rel="noopener" class="win" href="https://benja-hites-analiticas.ormiga.workers.dev/redes" style="left:1080px;top:620px;width:760px"><div class="bar"><div class="tl"><i></i><i></i><i></i></div><div class="nav"><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M2 2l6 6-6 6"/></svg></div><div class="url"><svg width="10" height="12" viewBox="0 0 10 12" style="color:#fff;opacity:.7"><rect x="1" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 014 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>benja-hites-analiticas.ormiga.workers.dev</div><div class="act"><svg width="16" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 11V1M4.5 4.5L8 1l3.5 3.5M3 8H1.5v9h13V8H13"/></svg><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><path d="M8 2v12M2 8h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:#fff"><rect x="1.5" y="4" width="11" height="10.5" rx="2"/><path d="M5 1.5h9.5a2 2 0 012 2V11"/></svg></div></div><img src="a/m_redes.webp" alt=""></a>
+  <div class="foot"><span></span><span>Datos de ejemplo</span><span></span></div>
+</section><section class="slide">
+  <img class="cover" src="a/p_point_169.webp" alt="">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 32%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)"></div>
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+  <div class="abs" style="left:96px;top:104px"><span class="mono" style=""><span class="red">16</span> — Activo comercial</span></div>
+  
+  <h2 class="abs disp" style="left:96px;top:150px;font-size:92px">Lo que se mide, <span class="red">se puede vender.</span></h2>
+  <div class="glass" data-bg="a/p_point_blur.webp" style="left:96px;bottom:76px;width:1728px;height:150px"><div class="gin" style="display:flex"><div style="flex:1;padding:22px 40px;"><div class="mono red">01</div><div class="disp" style="font-size:34px;margin-top:8px">Mostrar el alcance</div><div style="font-size:18px;color:rgba(255,255,255,.72);margin-top:6px">Audiencia, países y picos en semana de carrera.</div></div><div style="flex:1;padding:22px 40px;border-left:1px solid rgba(255,255,255,.14);"><div class="mono red">02</div><div class="disp" style="font-size:34px;margin-top:8px">Demostrar el interés</div><div style="font-size:18px;color:rgba(255,255,255,.72);margin-top:6px">Qué se lee y cuántas marcas escriben.</div></div><div style="flex:1;padding:22px 40px;border-left:1px solid rgba(255,255,255,.14);"><div class="mono red">03</div><div class="disp" style="font-size:34px;margin-top:8px">Reportar a cada partner</div><div style="font-size:18px;color:rgba(255,255,255,.72);margin-top:6px">Datos reales para renovar y subir el valor.</div></div></div></div>
+</section><section class="slide">
+  <img class="cover" src="a/p_grid_169.webp" alt="" style="object-position:60% 40%">
+  <div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.82) 42%,rgba(0,0,0,.2) 70%,rgba(0,0,0,.1) 100%)"></div>
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+  <div class="abs" style="left:96px;top:104px"><span class="mono" style=""><span class="red">17</span> — Lo que hay detrás</span></div>
+  
+  <h2 class="abs disp" style="left:96px;top:170px;font-size:96px">Hecho a medida.<br><span class="red">Pieza por pieza.</span></h2>
+  <div class="abs" style="left:96px;top:420px;width:900px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:44px 40px" data-stag><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><div class="disp" style="font-size:92px;line-height:1">07</div><div style="font-size:23px;font-weight:600;margin-top:12px">Landings a medida</div><div style="font-size:18px;color:rgba(255,255,255,.62);margin-top:6px">Una por público e intención.</div></div><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><div class="disp" style="font-size:92px;line-height:1">02</div><div style="font-size:23px;font-weight:600;margin-top:12px">Modelos 3D interactivos</div><div style="font-size:18px;color:rgba(255,255,255,.62);margin-top:6px">Casco y Porsche, listos para sumar marcas.</div></div><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><div class="disp" style="font-size:92px;line-height:1">07</div><div style="font-size:23px;font-weight:600;margin-top:12px">Vistas de métricas</div><div style="font-size:18px;color:rgba(255,255,255,.62);margin-top:6px">Audiencia, contenido, redes y partners.</div></div><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><div class="disp" style="font-size:92px;line-height:1">02</div><div style="font-size:23px;font-weight:600;margin-top:12px">Formularios conectados</div><div style="font-size:18px;color:rgba(255,255,255,.62);margin-top:6px">Partners y prensa llegan ordenados.</div></div><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><div class="disp" style="font-size:92px;line-height:1">01</div><div style="font-size:23px;font-weight:600;margin-top:12px">Sala de prensa propia</div><div style="font-size:18px;color:rgba(255,255,255,.62);margin-top:6px">Notas y resultados filtrables.</div></div><div style="border-top:1px solid rgba(255,255,255,.25);padding-top:18px"><div class="disp" style="font-size:92px;line-height:1">04</div><div style="font-size:23px;font-weight:600;margin-top:12px">Públicos</div><div style="font-size:18px;color:rgba(255,255,255,.62);margin-top:6px">Cada uno con su mensaje.</div></div></div>
+</section><section class="slide">
+  <img class="cover" src="a/p_garage_169.webp" alt="" style="object-position:62% 40%">
+  <div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 42%,rgba(0,0,0,0) 66%)"></div>
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+  <div class="abs" style="left:96px;top:104px"><span class="mono" style=""><span class="red">18</span> — Inversión</span></div>
+  
+  <h2 class="abs disp" style="left:96px;top:210px;font-size:82px">Un activo que trabaja<br>para el 33 <span class="red">todo el año.</span></h2>
+  <p class="abs" style="left:96px;top:420px;width:760px;font-size:23px;line-height:1.5;color:rgba(255,255,255,.8)">Web a medida, modelos 3D, panel de métricas y formularios conectados: una sola inversión, pensada para atraer y retener partners.</p>
+  <div class="abs" style="left:96px;top:640px;width:820px;display:flex;border-top:1px solid rgba(255,255,255,.3)">
+    <div style="flex:1;padding:30px 36px 0 0">
+      <div class="mono" style="color:rgba(255,255,255,.6);font-size:13px">Desarrollo del ecosistema</div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:16px"><span class="disp" style="font-size:66px;line-height:.9">$6.000.000</span><span class="mono" style="font-size:14px">+ IVA</span></div>
+    </div>
+    <div style="flex:1;padding:30px 0 0 36px;border-left:1px solid rgba(255,255,255,.2)">
+      <div class="mono" style="color:rgba(255,255,255,.6);font-size:13px">Mantenimiento mensual</div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:16px"><span class="disp" style="font-size:66px;line-height:.9">$350.000</span><span class="mono" style="font-size:14px">+ IVA</span></div>
+      <div class="mono red" style="font-size:13px;margin-top:16px">Primer mes gratis</div>
+    </div>
+  </div>
+</section><section class="slide">
+  <img class="cover" src="a/p_lluvia_169.webp" alt="" style="object-position:30% 50%">
+  <div class="abs" style="inset:0;background:rgba(0,0,0,.25)"></div>
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+  <div class="abs" style="left:96px;top:104px"><span class="mono" style=""><span class="red">19</span> — Mantenimiento</span></div>
+  
+  <div class="glass" data-bg="a/p_lluvia_blur.webp" style="left:1064px;top:100px;width:760px;height:900px"><div class="gin" style="padding:40px 48px;display:flex;flex-direction:column">
+    <div class="mono red">Plan de mantenimiento</div>
+    <div class="disp" style="font-size:66px;margin-top:14px">Siempre en carrera.</div>
+    <div style="margin-top:22px"><div style="display:flex;gap:22px;padding:15px 0;border-top:1px solid rgba(255,255,255,.14)"><div class="mono red" style="width:34px;padding-top:6px">01</div><div><div class="disp" style="font-size:29px">Web y panel al día</div><div style="font-size:18px;line-height:1.4;color:rgba(255,255,255,.72);margin-top:6px">La web y el panel de métricas funcionando y actualizados.</div></div></div><div style="display:flex;gap:22px;padding:15px 0;border-top:1px solid rgba(255,255,255,.14)"><div class="mono red" style="width:34px;padding-top:6px">02</div><div><div class="disp" style="font-size:29px">Prensa actualizada</div><div style="font-size:18px;line-height:1.4;color:rgba(255,255,255,.72);margin-top:6px">Notas, resultados y calendario después de cada carrera.</div></div></div><div style="display:flex;gap:22px;padding:15px 0;border-top:1px solid rgba(255,255,255,.14)"><div class="mono red" style="width:34px;padding-top:6px">03</div><div><div class="disp" style="font-size:29px">Nuevos partners</div><div style="font-size:18px;line-height:1.4;color:rgba(255,255,255,.72);margin-top:6px">Su marca en el casco y el auto 3D, y en toda la web.</div></div></div><div style="display:flex;gap:22px;padding:15px 0;border-top:1px solid rgba(255,255,255,.14)"><div class="mono red" style="width:34px;padding-top:6px">04</div><div><div class="disp" style="font-size:29px">Énfasis según el momento</div><div style="font-size:18px;line-height:1.4;color:rgba(255,255,255,.72);margin-top:6px">Ideas y cambios para destacar lo importante de la temporada.</div></div></div><div style="display:flex;gap:22px;padding:15px 0;border-top:1px solid rgba(255,255,255,.14)"><div class="mono red" style="width:34px;padding-top:6px">05</div><div><div class="disp" style="font-size:29px">Reporte mensual para partners</div><div style="font-size:18px;line-height:1.4;color:rgba(255,255,255,.72);margin-top:6px">Los números del mes, listos para enviar a cada marca.</div></div></div></div>
+    <div style="margin-top:auto;background:var(--r);border-radius:16px;padding:20px 26px;display:flex;align-items:center;justify-content:space-between">
+      <div><div class="mono" style="font-size:13px;color:#fff">Valor mantenimiento</div><div style="font-size:19px;font-weight:700;color:#fff;margin-top:6px">Primer mes gratis</div></div>
+      <div style="display:flex;align-items:baseline;gap:12px"><span class="disp" style="font-size:60px">$350.000</span><span class="mono" style="font-size:14px;color:#fff">+ IVA / mes</span></div>
+    </div>
+    <p style="margin-top:14px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.6)">Los detalles del plan se estipulan en el contrato.</p>
+  </div></div>
+</section><section class="slide">
+  <video class="cover vbg" src="v/v_final.mp4" poster="a/v_final_poster.webp" muted loop playsinline preload="auto"></video>
+  <div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.6) 40%,rgba(0,0,0,.05) 70%)"></div>
+  <img class="abs" src="a/logo_bh.webp" alt="" style="left:96px;top:86px;height:84px">
+  <div class="abs" style="left:96px;top:290px;width:1100px">
+    <h2 class="disp" style="font-size:150px">El 33 ya tiene<br><span class="red">su pista digital.</span></h2>
+    <div class="launch" style="margin-top:40px;padding-left:22px;border-left:3px solid var(--r)"><span style="font-size:30px;font-weight:600;line-height:1.3">Todo listo para salir a pista. Con tu luz verde, lanzamos.</span></div>
+    <div style="display:flex;gap:16px;margin-top:40px">
+      <a target="_blank" rel="noopener" href="https://benja-hites.vercel.app/" style="display:inline-flex;align-items:center;gap:14px;background:var(--r);color:#fff;text-decoration:none;border-radius:999px;padding:22px 36px;font-family:Space Mono;font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase">Ver la web →</a>
+      <a target="_blank" rel="noopener" href="https://benja-hites-analiticas.ormiga.workers.dev/" style="display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;border-radius:999px;padding:22px 36px;font-family:Space Mono;font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase">Ver el panel →</a>
+    </div>
+  </div>
+  <div class="abs" style="left:96px;bottom:56px;display:flex;align-items:center;gap:14px"><span class="note" style="letter-spacing:.16em;text-transform:uppercase">Desarrollado por</span><img src="a/ormiga_white.webp" alt="" style="height:34px"><span style="font-family:Space Mono;font-weight:700;font-size:15px;letter-spacing:.14em">ORMIGA PARTNER</span></div>
+</section></div></div>
+<div id="hint">← → para avanzar · F pantalla completa</div>
+<div id="ctrl"><button id="bPrev" aria-label="Anterior"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><span class="sep"></span><button id="bFs" aria-label="Pantalla completa"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5V5h4.5M19 9.5V5h-4.5M5 14.5V19h4.5M19 14.5V19h-4.5"/></svg></button><span class="sep"></span><button id="bNext" aria-label="Siguiente"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button><span id="count"></span></div>
+</div>
+<script>
+(() => {
+const deck = document.getElementById('deck');
+const S = [...deck.querySelectorAll('section.slide')];
+const N = S.length;
+let cur = -1, busy = false;
+deck.querySelectorAll('model-viewer').forEach(m => m.style.display='none');
+// cada lámina: fondos (foto, video, velos, marco) a todo el ancho; contenido en un área segura de 1920 px centrada
+S.forEach(sec => {
+  const inner = document.createElement('div'); inner.className = 'inner';
+  [...sec.children].forEach(ch => {
+    const bg = ch.classList.contains('cover') || ch.classList.contains('frame') || ch.classList.contains('grain') || ch.classList.contains('grid')
+      || (ch.classList.contains('abs') && ch.style.inset === '0px' && !ch.textContent.trim());
+    if (!bg) inner.appendChild(ch);
+  });
+  sec.appendChild(inner);
+});
+let DW = 1920;
+
+// escala 1920x1080 al viewport
+// en un teléfono vertical la presentación se gira sola: se lee girando el teléfono, aunque tenga bloqueada la rotación
+const app = document.getElementById('app'); let ROT = false, PH = false, forceRot = false, SCALE = 1;
+function fit(){
+  const w = innerWidth, h = innerHeight;
+  PH = h > w && Math.min(w, h) <= 900 && matchMedia('(pointer:coarse)').matches;
+  ROT = PH && forceRot;
+  const W = ROT ? h : w, H = ROT ? w : h;
+  app.style.width = W+'px'; app.style.height = H+'px';
+  app.style.transform = ROT ? `translateX(${w}px) rotate(90deg)` : 'none';
+  const r = W / H;
+  DW = r > 16/9 ? Math.min(Math.round(1080 * r), 2700) : 1920;
+  deck.style.width = DW + 'px';
+  SCALE = Math.min(W/DW, H/1080);
+  deck.style.transform = `translate(${(W-DW*SCALE)/2}px,${(H-1080*SCALE)/2}px) scale(${SCALE})`;
+  placeGlass();
+}
+function placeGlass(){
+  document.querySelectorAll('.glass > .gbg').forEach(img => {
+    const g = img.parentElement, sec = g.closest('section');
+    let x = 0, y = 0, el = g; while (el && el !== sec){ x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+    img.style.left = -x + 'px'; img.style.top = -y + 'px'; img.style.width = DW + 'px';
+  });
+}
+if (matchMedia('(pointer:coarse)').matches) document.getElementById('hint').textContent = 'Desliza para avanzar';
+const COARSE = matchMedia('(pointer:coarse)').matches;
+const note = document.getElementById('rotnote'); let noteSeen = false, ready = false;
+try { noteSeen = sessionStorage.getItem('rotnote') === '1'; } catch(e) {}
+function updNote(){ (ready && PH && !forceRot) ? note.classList.remove('hidden') : note.classList.add('hidden'); }
+const IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+function scrollMode(){ document.documentElement.classList.toggle('scrollhide', IOS && !STANDALONE && !ROT); }
+function refit(){ fit(); scrollMode(); updNote(); }
+addEventListener('resize', refit); addEventListener('orientationchange', () => setTimeout(refit, 250));
+if (window.visualViewport) visualViewport.addEventListener('resize', refit);
+fit(); scrollMode();
+
+// vidrio: fondo desenfocado alineado con la lámina
+function offs(el, sec){ let x=0,y=0; while(el && el!==sec){ x+=el.offsetLeft; y+=el.offsetTop; el=el.offsetParent; } return [x,y]; }
+S.forEach(sec => { if (sec.querySelector('video.vbg')) sec.querySelectorAll('.glass[data-bg]').forEach(g => { g.removeAttribute('data-bg'); g.classList.add('bf'); }); });
+S.forEach(sec => sec.querySelectorAll('.glass[data-bg]').forEach(g => {
+  const [x,y] = offs(g, sec);
+  const img = document.createElement('img'); img.className='gbg'; img.src=g.dataset.bg; img.alt='';
+  img.style.left = -x+'px'; img.style.top = -y+'px';
+  const t = document.createElement('div'); t.className='gtint';
+  g.prepend(t); g.prepend(img);
+}));
+placeGlass();
+
+// preparar animaciones por lámina
+const TXT = '.m3d,video[data-vid],.mono,.lab,.note,p,.li,.foot,.disp:not(h1):not(h2),[data-stag]>div,[style*="border-top"],a[href]:not(.win):not(.glass)';
+S.forEach(sec => {
+  let t = .15;
+  // titulares por línea
+  sec.querySelectorAll('h1.disp,h2.disp').forEach(h => {
+    const parts = h.innerHTML.split(/<br\s*\/?>/i);
+    h.innerHTML = parts.map(p => `<span class="ln"><span class="lni">${p}</span></span>`).join('');
+    h.querySelectorAll('.lni').forEach((l,i) => l.style.setProperty('--d', (t + i*.11).toFixed(2)+'s'));
+    t += parts.length*.11 + .05;
+  });
+  // ventanas y vidrio
+  let wd = .45;
+  sec.querySelectorAll('.win').forEach(w => { w.style.setProperty('--d', wd.toFixed(2)+'s'); wd += .28; });
+  sec.querySelectorAll('.glass').forEach(g => { g.style.setProperty('--d', wd.toFixed(2)+'s'); wd += .12; });
+  // bloques de texto en orden
+  const all = [...sec.querySelectorAll(TXT)].filter(e => !e.closest('.win') && !e.closest('h1,h2') && !e.classList.contains('frame'));
+  const set = new Set(all);
+  const blocks = all.filter(e => { let p=e.parentElement; while(p && p!==sec){ if(set.has(p)) return false; p=p.parentElement; } return true; });
+  let d = Math.max(.35, t - .25);
+  blocks.forEach(b => {
+    const inGlass = b.closest('.glass');
+    if (inGlass && !inGlass._t){ inGlass._t = 1; d = Math.max(d, parseFloat(inGlass.style.getPropertyValue('--d'))+.35); }
+    b.setAttribute('data-a',''); b.style.setProperty('--d', d.toFixed(2)+'s'); d += .07;
+  });
+  // números que cuentan
+  sec.querySelectorAll('.disp').forEach(el => {
+    const tx = el.textContent.trim();
+    if (/^\d[\d.]*$/.test(tx) && el.children.length===0){
+      el.dataset.count = tx; el.style.display='inline-block';
+    }
+  });
+});
+// detalles: brillo en el precio rojo, pulso en el CTA
+document.querySelectorAll('[style*="background:var(--r);border-radius:16px"]').forEach(e => e.classList.add('shine'));
+const cta = document.querySelector('a[href][style*="background:var(--r)"]'); if (cta) cta.classList.add('pulse');
+
+function countUp(sec){
+  sec.querySelectorAll('[data-count]').forEach(el => {
+    const tx = el.dataset.count, money = tx.startsWith('$'), pad = /^0\d/.test(tx) ? tx.length : 0;
+    const target = parseInt(tx.replace(/\D/g,''),10);
+    el.textContent = tx; const w = el.getBoundingClientRect().width / currentScale(); el.style.minWidth = w+'px';
+    const dur = money ? 2200 : 1500, delay = (parseFloat(getComputedStyle(el).getPropertyValue('--d'))||.5)*1000;
+    const fmt = v => money ? '$'+v.toLocaleString('es-CL') : (pad ? String(v).padStart(pad,'0') : String(v));
+    el.textContent = fmt(0);
+    const t0 = performance.now()+delay;
+    const step = now => {
+      const k = Math.min(1, Math.max(0,(now-t0)/dur)), e = 1-Math.pow(1-k,4);
+      el.textContent = fmt(Math.round(target*e));
+      if (k<1 && sec.classList.contains('active')) requestAnimationFrame(step); else el.textContent = tx;
+    };
+    requestAnimationFrame(step);
+  });
+}
+function currentScale(){ return SCALE; }
+
+const bar = document.getElementById('bar'), count = document.getElementById('count'), bd = document.getElementById('bd');
+function go(i, back=false){
+  i = Math.max(0, Math.min(N-1, i));
+  if (i===cur || busy) return;
+  busy = true; setTimeout(()=>busy=false, 750);
+  swap(i, back);
+}
+function swap(i, back){
+  const prev = S[cur];
+  if (prev){ prev.classList.add('leave'); prev.classList.toggle('back', back); prev.classList.remove('active');
+    setTimeout(()=>{ if (!prev.classList.contains('active')) prev.classList.remove('go','leave','back','from-back'); }, 1350); }
+  const s = S[i]; s.classList.remove('go','leave','back'); s.classList.toggle('from-back', back); void s.offsetWidth;
+  s.classList.add('active','go'); cur = i;
+  countUp(s);
+  const cv = s.querySelector('.cover'); const bsrc = cv ? (cv.tagName === 'VIDEO' ? cv.poster : (cv.currentSrc || cv.src)) : '';
+  bd.style.backgroundImage = bsrc ? `url("${bsrc}")` : 'none';
+  if (COARSE && navigator.vibrate) { try { navigator.vibrate(6); } catch(e) {} }
+  S.forEach((x,k) => x.querySelectorAll('model-viewer').forEach(m => { if (k===i) m.style.display=''; else setTimeout(()=>{ if (!S[k].classList.contains('active')) m.style.display='none'; }, 950); }));
+  S.forEach((x,k) => x.querySelectorAll('video').forEach(v => { if (k===i){ try{ v.currentTime=0; }catch(e){} v.play().catch(()=>{}); } else setTimeout(()=>v.pause(), 900); }));
+  bar.style.width = ((i+1)/N*100)+'%';
+  count.innerHTML = `<b>${String(i+1).padStart(2,'0')}</b> / ${String(N).padStart(2,'0')}`;
+  history.replaceState(null,'','#'+(i+1));
+  // precarga siguiente
+  [i+1,i+2].forEach(j => S[j] && S[j].querySelectorAll('img').forEach(im => { if(!im.complete){ const x=new Image(); x.src=im.src; } }));
+}
+addEventListener('hashchange', () => { const n = (parseInt(location.hash.slice(1),10)||1)-1; if (n!==cur) go(n, n<cur); });
+const next = () => go(cur+1), prev = () => go(cur-1, true);
+
+addEventListener('keydown', e => {
+  if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){ e.preventDefault(); next(); }
+  else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); prev(); }
+  else if (e.key==='Home') go(0,true); else if (e.key==='End') go(N-1);
+  else if (e.key.toLowerCase()==='f') fs();
+  wake();
+});
+document.getElementById('stage').addEventListener('click', e => {
+  if (e.target.closest('a,button,model-viewer')) return;
+  if (swallow){ swallow = false; return; }
+  (ROT ? e.clientY < innerHeight*0.3 : e.clientX < innerWidth*0.3) ? prev() : next();
+});
+let wheelLock = 0;
+addEventListener('wheel', e => { if (e.target.closest && e.target.closest('model-viewer')) return; const n = Date.now(); if (n < wheelLock || Math.abs(e.deltaY) < 18) return; wheelLock = n + 1100; e.deltaY > 0 ? next() : prev(); }, {passive:true});
+let t0 = null, tY0 = 0, dd = 0, tStart = 0, swallow = false, axis = null;
+const P = t => ROT ? t.clientY : t.clientX, Q = t => ROT ? t.clientX : t.clientY;
+addEventListener('touchstart', e => {
+  wake();
+  if (!note.classList.contains('hidden') || e.touches.length > 1 || e.target.closest('a,button')) { t0 = null; return; }
+  t0 = P(e.touches[0]); tY0 = Q(e.touches[0]); dd = 0; axis = null; tStart = performance.now();
+}, {passive:true});
+addEventListener('touchmove', e => {
+  if (t0 === null || busy) return;
+  const t = e.touches[0]; dd = P(t) - t0; const dq = Q(t) - tY0;
+  if (!axis && (Math.abs(dd) > 8 || Math.abs(dq) > 8)) axis = Math.abs(dd) >= Math.abs(dq) ? 'x' : 'y';
+  if (axis !== 'x') return;
+  const s = S[cur]; if (!s) return;
+  const edge = (cur === 0 && dd > 0) || (cur === N-1 && dd < 0);
+  s.style.transition = 'none';
+  s.style.transform = `translate3d(${dd * (edge ? .12 : .32) / SCALE}px,0,0)`;
+}, {passive:true});
+addEventListener('touchend', e => {
+  if (t0 === null) return;
+  const s = S[cur]; const v = Math.abs(dd) / Math.max(1, performance.now() - tStart);
+  if (s){ s.style.transition = ''; s.style.transform = ''; }
+  if (Math.abs(dd) > 10) swallow = true;
+  if (axis === 'x' && (Math.abs(dd) > 55 || (v > .35 && Math.abs(dd) > 22))) (dd < 0 ? next() : prev());
+  t0 = null; mobileFS();
+});
+addEventListener('touchcancel', () => { const s = S[cur]; if (s){ s.style.transition=''; s.style.transform=''; } t0 = null; });
+let triedFS = false;
+function mobileFS(){
+  if (triedFS || !COARSE) return; triedFS = true;
+  const el = document.documentElement;
+  if (el.requestFullscreen && !document.fullscreenElement)
+    el.requestFullscreen({ navigationUI: 'hide' }).then(() => { try { screen.orientation.lock('landscape').catch(()=>{}); } catch(e) {} }).catch(()=>{});
+}
+document.getElementById('rotok').addEventListener('click', e => {
+  e.stopPropagation(); forceRot = true; refit();
+});
+document.getElementById('rnsteps').innerHTML = IOS
+  ? '<li>Abre el <b>Centro de control</b>: desliza hacia abajo desde la esquina superior derecha.</li><li>Toca el <b>candado de rotación</b> para desactivarlo.</li><li>Gira el teléfono.</li>'
+  : '<li>Desliza hacia abajo desde arriba para abrir los <b>ajustes rápidos</b>.</li><li>Activa <b>Girar automáticamente</b>.</li><li>Gira el teléfono.</li>';
+
+function fs(){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+document.getElementById('bPrev').onclick = prev;
+document.getElementById('bNext').onclick = next;
+document.getElementById('bFs').onclick = fs;
+
+// controles que se esconden
+const ctrl = document.getElementById('ctrl'); let idle;
+function wake(){ ctrl.classList.remove('hide'); clearTimeout(idle); idle = setTimeout(()=>ctrl.classList.add('hide'), 2800); }
+addEventListener('mousemove', wake); wake();
+
+// carga
+const imgs = [...new Set([...document.querySelectorAll('img')].map(i=>i.src).concat([...document.querySelectorAll('[data-bg]')].map(g=>new URL(g.dataset.bg,location.href).href)))];
+let done = 0; const fill = document.querySelector('#loader .fill'), pct = document.querySelector('#loader .pct');
+const first = Math.max(0, (parseInt(location.hash.slice(1),10)||1)-1);
+function tick(){ done++; const p = Math.round(done/imgs.length*100); fill.style.width = p+'%'; pct.textContent = p+'%'; }
+Promise.all([document.fonts.ready, ...imgs.map(src => new Promise(r => { const im = new Image(); im.onload = im.onerror = () => { tick(); r(); }; im.src = src; }))])
+  .then(() => { document.getElementById('loader').classList.add('done'); setTimeout(()=>go(first), 350); setTimeout(()=>{ ready = true; updNote();
+      if (IOS && !STANDALONE && !ROT && innerHeight < screen.width * .9){ const h = document.getElementById('hint'); h.textContent = 'Desliza hacia arriba para pantalla completa'; h.classList.remove('off'); setTimeout(()=>h.classList.add('off'), 4500); }
+    }, 1600);
+    setTimeout(()=>document.getElementById('hint').classList.add('off'), 5200); });
+})();
+</script>
+</body></html>
