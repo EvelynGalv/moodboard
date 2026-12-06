@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>J&amp;L Signature Motors · Nueva web</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta property="og:title" content="J&amp;L Signature Motors · Nueva web"><meta property="og:description" content="Presentación del nuevo sitio web · Ormiga Partner"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;font-weight:300;src:url(fonts/fontsource-inter/files/inter-latin-300-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/fontsource-inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/fontsource-inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/fontsource-inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Michroma;font-weight:400;src:url(fonts/fontsource-michroma/files/michroma-latin-400-normal.woff2)}
+:root{--red:#b3121b;--paper:#f2f2f0;--ink:#0b0b0c;--muted:#a3a3a3;--card:#161618;--line:rgba(255,255,255,.08);
+--grad:linear-gradient(180deg,#a3121a 0%,#7d0c13 38%,#45070b 72%,#120606 100%)}
+@page{size:1440px 810px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{font-family:Inter,-apple-system,Helvetica,sans-serif;color:#f2f2f0;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.s{width:1440px;height:810px;position:relative;overflow:hidden;page-break-after:always;background:#000}
+.s.light{background:var(--paper);color:var(--ink)}
+.s.red{background:var(--grad)}
+.d{font-family:Michroma,sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:0;line-height:1.08}
+.eb{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.light .eb{color:#7a7a7c}.red .eb{color:rgba(255,255,255,.72)}
+.lead{font-size:18px;line-height:1.55;font-weight:300;color:var(--muted)}
+.light .lead{color:#55555a}.red .lead{color:rgba(255,255,255,.85)}
+.bar{position:absolute;left:72px;right:72px;top:36px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);z-index:6}
+.light .bar{color:#8a8a8d}
+.bar img{height:26px}
+.frame{position:absolute;inset:14px;pointer-events:none;z-index:5}
+.pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
+.glass{background:rgba(255,255,255,.12);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.18);color:#fff}
+.pill.white{background:#fff;color:#000}.pill.redp{background:var(--red);color:#fff}.pill.dark{background:#0b0b0c;color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+.glass .dot{background:#fff}
+.card{background:var(--card);border-radius:26px;border:1px solid var(--line);overflow:hidden;position:relative}
+.light .card{background:#fff;border:0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.06)}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.win{border-radius:14px;overflow:hidden;background:#1c1c1e;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.35);position:absolute}
+.light .win{box-shadow:0 0 0 1px rgba(0,0,0,.08),0 30px 70px rgba(0,0,0,.2),0 6px 16px rgba(0,0,0,.08)}
+.win .tb{height:34px;display:flex;align-items:center;padding:0 13px;gap:7px;background:linear-gradient(#2c2c2e,#232325);border-bottom:1px solid rgba(0,0,0,.5);position:relative}
+.win .tb i{width:11px;height:11px;border-radius:50%;display:block}
+.win .tb i:nth-child(1){background:#ff5f57}.win .tb i:nth-child(2){background:#febc2e}.win .tb i:nth-child(3){background:#28c840}
+.win .url{position:absolute;left:50%;transform:translateX(-50%);height:22px;padding:0 14px;border-radius:7px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);font-size:11.5px;display:flex;align-items:center;white-space:nowrap}
+.win img{display:block;width:100%}
+.win.sm .tb{height:26px}.win.sm .tb i{width:9px;height:9px}
+.phone{position:absolute;width:300px;height:628px;border-radius:50px;background:#0c0c0d;padding:9px;box-shadow:0 0 0 1.5px #3a3a3c,0 0 0 4px #121214,0 40px 90px rgba(0,0,0,.55)}
+.light .phone{box-shadow:0 0 0 1.5px #3a3a3c,0 0 0 4px #121214,0 40px 80px rgba(0,0,0,.25)}
+.phone .scr{width:100%;height:100%;border-radius:42px;overflow:hidden;position:relative;background:#000}
+.phone .scr img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.phone .isl{display:none;position:absolute;top:19px;left:50%;transform:translateX(-50%);width:92px;height:27px;border-radius:20px;background:#000;z-index:3}
+.num{position:absolute;right:72px;bottom:34px;font-size:12px;color:rgba(255,255,255,.4);letter-spacing:.08em}
+.light .num{color:#a0a0a3}
+.feat{display:flex;gap:14px;align-items:flex-start}
+.feat .ic{flex:none;width:34px;height:34px;border-radius:11px;background:var(--red);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600}
+.feat b{display:block;font-size:16px;font-weight:600;margin-bottom:3px}
+.feat span{font-size:14px;line-height:1.45;color:var(--muted)}
+.light .feat span{color:#6e6e73}
+.tag{position:absolute;z-index:4;font-size:12.5px;font-weight:500}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:600}
+.sw{height:84px;border-radius:18px;position:relative}
+.sw span{position:absolute;left:14px;bottom:10px;font-size:12px;font-weight:500}
+
+ .orm{display:inline-flex;align-items:center;gap:10px;color:#fff;line-height:1}
+.orm img{height:30px;width:auto}.orm b{display:block;font-family:Michroma;font-weight:400;font-size:14px;letter-spacing:.14em}.orm i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.48em;margin-top:5px;opacity:.75}
+.orm.big img{height:46px}.orm.big b{font-size:20px}.orm.big i{font-size:10.5px}
+video{background:#000}
+.check{display:flex;gap:12px;align-items:center}.ck{width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(227,38,45,.7)}100%{box-shadow:0 0 0 10px rgba(227,38,45,0)}}
+.dot.live{animation:pulse 1.6s infinite}
+/* ===== presentación animada v2 · iOS / SaaS ===== */
+@property --kb{syntax:'<number>';inherits:false;initial-value:1.14}
+html.deck,html.deck body{width:100%;height:100%;overflow:hidden;background:#000;overscroll-behavior:none;touch-action:pan-y}
+html.deck body{position:fixed;inset:0}
+html.deck #stage{position:fixed;left:50%;top:50%;width:1440px;height:810px;transform-origin:50% 50%;perspective:2000px}
+html.deck .num{display:none}
+html.deck .bar span:last-child:not(:first-child){opacity:0}
+html.deck .s{position:absolute;inset:0;visibility:hidden;z-index:1;clip-path:inset(0 round 0);transition:none}
+html.deck .s.on{visibility:visible;z-index:3}
+html.deck .s.in{animation:sIn 1s cubic-bezier(.22,1,.36,1) both}
+html.deck .s.in.back{animation-name:sInB}
+html.deck .s.leaving{visibility:visible;z-index:2;animation:sOut .8s cubic-bezier(.4,0,.2,1) both}
+html.deck .s.leaving.back{animation-name:sOutB}
+@keyframes sIn{0%{opacity:0;transform:translate3d(3%,0,0) scale(1.015);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes sInB{0%{opacity:0;transform:translate3d(-3%,0,0) scale(1.015);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes sOut{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translate3d(-2%,0,0) scale(.985);filter:blur(4px)}}
+@keyframes sOutB{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translate3d(2%,0,0) scale(.985);filter:blur(4px)}}
+/* borde rojo que acompaña la transición */
+#glow{position:absolute;inset:0;border-radius:44px;pointer-events:none;z-index:9;opacity:0;box-shadow:inset 0 0 0 1.5px rgba(255,60,70,.9),0 0 60px rgba(179,18,27,.8)}
+#glow.go{animation:glow 1.3s cubic-bezier(.77,0,.18,1)}
+@keyframes glow{0%{opacity:1;inset:9%}70%{opacity:.6}100%{opacity:0;inset:0;border-radius:0}}
+/* elementos */
+html.deck .s .an{opacity:0;transition:opacity .8s cubic-bezier(.22,1,.36,1) var(--d),translate 1.1s cubic-bezier(.22,1,.36,1) var(--d),scale 1.1s cubic-bezier(.34,1.4,.64,1) var(--d),rotate 1.2s cubic-bezier(.22,1,.36,1) var(--d),filter .9s var(--d)}
+html.deck .s .an.up{translate:0 36px;filter:blur(10px)}
+html.deck .s .an.pop{scale:.86;translate:0 24px;filter:blur(8px)}
+html.deck .s .an.win{translate:0 90px;scale:.92;rotate:x 22deg;filter:blur(6px);transform-origin:50% 100%}
+html.deck .s .an.ph{translate:0 160px;rotate:z -5deg;filter:blur(6px)}
+html.deck .s .an.ph.r{rotate:z 5deg}
+html.deck .s .an.side{translate:-50px 0;filter:blur(8px)}
+html.deck .s.on .an{opacity:1;translate:0 0;scale:1;rotate:none;filter:none}
+html.deck .s.on .an.ph{rotate:z 0deg}
+/* titulares palabra por palabra */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.w>span{display:inline-block}
+html.deck .s .split .w>span{translate:0 110%;transition:translate 1s cubic-bezier(.16,1,.3,1) var(--wd)}
+html.deck .s.on .split .w>span{translate:0 0}
+/* fotos: ken burns + parallax */
+html.deck .s .photo.kb{--kb:1.14;transform:translate3d(calc(var(--mx,0)*-16px),calc(var(--my,0)*-10px),0) scale(var(--kb));transition:--kb 9s cubic-bezier(.16,1,.3,1)}
+html.deck .s.on .photo.kb{--kb:1.03}
+html.deck .s .px{transform:translate3d(calc(var(--mx,0)*var(--pz)),calc(var(--my,0)*var(--pz)),0);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+/* vida continua */
+html.deck .s.on .phone .scr{animation:float 6s ease-in-out 1.6s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+html.deck .win::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%)}
+html.deck .s.on .win::after{animation:shine 1.6s cubic-bezier(.22,1,.36,1) calc(var(--d,0s) + .6s) 1 both}
+@keyframes shine{to{transform:translateX(120%)}}
+html.deck .s.on .pill.redp,html.deck .s.on a.pill[style*="--red"]{animation:breathe 2.8s ease-in-out 2s infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 8px rgba(179,18,27,.18)}}
+/* isla dinámica de capítulo */
+#isl{position:absolute;left:50%;top:22px;translate:-50% 0;z-index:20;height:40px;display:flex;align-items:center;gap:10px;padding:0 16px 0 8px;border-radius:22px;background:rgba(12,12,13,.82);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);color:#fff;font:500 12.5px Inter;letter-spacing:.02em;white-space:nowrap;overflow:hidden;transition:width .7s cubic-bezier(.34,1.3,.64,1),opacity .4s;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#isl img{height:24px;width:24px;border-radius:50%;object-fit:contain;background:#000;padding:3px}
+#isl .t{display:inline-block;transition:translate .5s cubic-bezier(.22,1,.36,1),opacity .35s}
+#isl .t.sw{translate:0 -24px;opacity:0}
+#isl .n{font:400 11px Inter;color:rgba(255,255,255,.5);margin-left:4px}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:clip-path 1.2s cubic-bezier(.76,0,.24,1);clip-path:circle(150% at 50% 50%)}
+#intro.open{clip-path:circle(0% at 50% 50%)}
+#intro .lg{display:flex;flex-direction:column;align-items:center;gap:22px}
+#intro .o{height:120px;opacity:0;scale:.7;filter:blur(14px) drop-shadow(0 0 30px rgba(255,255,255,.25));animation:oin 1.2s cubic-bezier(.16,1,.3,1) .2s forwards}
+@keyframes oin{to{opacity:1;scale:1;filter:blur(0) drop-shadow(0 0 30px rgba(255,255,255,.15))}}
+#intro .tx{font:500 12px Inter;letter-spacing:.42em;color:rgba(255,255,255,.7);text-transform:uppercase;opacity:0;animation:fin .9s ease .9s forwards}
+#intro .x{font:400 12px Inter;color:rgba(255,255,255,.4);letter-spacing:.3em;opacity:0;animation:fin .8s ease 1.5s forwards}
+#intro .jl{height:44px;opacity:0;translate:0 14px;animation:fin2 1s cubic-bezier(.16,1,.3,1) 1.7s forwards}
+#intro .ln{width:0;height:1px;background:linear-gradient(90deg,transparent,#e3262d,transparent);animation:ln 1.4s cubic-bezier(.16,1,.3,1) .6s forwards}
+@keyframes fin{to{opacity:1}}@keyframes fin2{to{opacity:1;translate:0 0}}@keyframes ln{to{width:420px}}
+#prog{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#7d0c13,#e3262d);transition:width 1s cubic-bezier(.16,1,.3,1);z-index:51;box-shadow:0 0 12px rgba(227,38,45,.7)}
+#ctr{position:fixed;right:22px;bottom:16px;font:500 12px Inter;color:rgba(255,255,255,.6);letter-spacing:.1em;z-index:51;mix-blend-mode:difference}
+#nav{position:fixed;left:22px;bottom:12px;display:flex;gap:8px;z-index:51}
+#nav button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);backdrop-filter:blur(12px);color:#fff;font-size:15px;cursor:pointer;transition:scale .3s cubic-bezier(.34,1.56,.64,1)}
+#nav button:active{scale:.9}
+#hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);font:400 12px Inter;color:rgba(255,255,255,.7);background:rgba(0,0,0,.5);backdrop-filter:blur(10px);padding:8px 14px;border-radius:99px;z-index:51;transition:opacity 1s}
+
+/* celular */
+#rot{display:none}
+@media (orientation:portrait) and (max-width:820px){
+  #rot{display:flex;position:fixed;inset:0;z-index:90;background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:30px;font:400 15px/1.5 Inter}
+  #rot .ph{width:46px;height:80px;border:2px solid #fff;border-radius:12px;position:relative;animation:rot 2.4s cubic-bezier(.65,0,.35,1) infinite}
+  #rot .ph::after{content:"";position:absolute;left:50%;bottom:6px;width:12px;height:3px;border-radius:2px;background:#fff;translate:-50% 0}
+  #rot b{font:400 18px Michroma;text-transform:uppercase;letter-spacing:.02em}
+  #rot img{height:34px;opacity:.9}
+  #rot small{color:rgba(255,255,255,.55);font-size:13px}
+}
+@keyframes rot{0%,20%{rotate:0deg}50%,80%{rotate:-90deg}100%{rotate:0deg}}
+@media (max-height:500px){#nav button{width:32px;height:32px;font-size:13px}#nav{left:max(10px,env(safe-area-inset-left));bottom:8px}#ctr{right:max(12px,env(safe-area-inset-right));bottom:10px;font-size:10px}#hint{display:none}#isl{scale:.85;transform-origin:50% 0}}
+html.deck,html.deck body{height:100dvh}
+@media (prefers-reduced-motion:reduce){html.deck *,html.deck *::before,html.deck *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 PORTADA -->
+<section class="s">
+  <img src="a/v_desierto.jpg" class="photo" style="object-position:50% 60%">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.55) 100%)"></div>
+  <svg class="frame" viewBox="0 0 1412 782" preserveAspectRatio="none"><path d="M28 1 H1384 Q1411 1 1411 28 V700 L1330 781 H28 Q1 781 1 754 V28 Q1 1 28 1Z" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/></svg>
+  <div class="bar"><img src="a/wordmark.png" style="height:34px"><span style="display:flex;align-items:center;gap:14px">Presentado por <span class="orm"><img src="a/ormiga.png"><span><b>ORMIGA</b><i>PARTNER</i></span></span></span></div>
+  <div style="position:absolute;left:72px;top:200px;width:640px">
+    <div class="pill glass" style="background:rgba(0,0,0,.35)"><span class="dot"></span>Nueva web · jylsignature.cl</div>
+    <h1 class="d" style="font-size:52px;margin-top:26px">Una vitrina<br>digital para<br>superdeportivos.</h1>
+    <p style="font-size:20px;font-weight:300;color:rgba(255,255,255,.9);margin-top:22px;line-height:1.5;max-width:520px">Para que el comprador conozca cada auto a fondo y llegue al showroom decidido.</p>
+  </div>
+  <div style="position:absolute;left:72px;bottom:64px;display:flex;gap:10px">
+    <span class="pill glass" style="background:rgba(0,0,0,.35)">Home</span><span class="pill glass" style="background:rgba(0,0,0,.35)">Ficha del vehículo</span><span class="pill glass" style="background:rgba(0,0,0,.35)">Quiénes somos</span><span class="pill glass" style="background:rgba(0,0,0,.35)">Diseño iOS</span>
+  </div>
+</section>
+
+<!-- 2 LA IDEA -->
+<section class="s">
+  <div class="bar"><img src="a/emblem.png"><span>La idea</span></div>
+  <div style="position:absolute;left:72px;top:120px;width:600px">
+    <div class="eb">Por qué esta web</div>
+    <h2 class="d" style="font-size:38px;margin-top:18px">Quien compra un<br>superdeportivo<br><span style="color:var(--red)">quiere saberlo todo.</span></h2>
+    <p class="lead" style="margin-top:24px">La web le entrega todo en un solo lugar y lo convierte en una visita agendada.</p>
+  </div>
+  <div style="position:absolute;left:740px;right:72px;top:120px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="card" style="padding:26px;height:250px"><div class="d" style="font-size:40px;color:var(--red)">360°</div><div style="font-size:17px;font-weight:600;margin-top:22px">Ver</div><div style="font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45">Modelo 3D, galería y ficha técnica completa de cada auto.</div></div>
+    <div class="card" style="padding:26px;height:250px"><div class="d" style="font-size:40px;color:var(--red)">V10</div><div style="font-size:17px;font-weight:600;margin-top:22px">Escuchar</div><div style="font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45">Grabación real del motor, con encendido y aceleración.</div></div>
+    <div class="card" style="padding:26px;height:250px"><div class="d" style="font-size:40px;color:var(--red)">+</div><div style="font-size:17px;font-weight:600;margin-top:22px">Personalizar</div><div style="font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45">Servicios extra que se suman a la cotización: detailing y CarPlay.</div></div>
+    <div class="card" style="padding:26px;height:250px;background:var(--red);border-color:transparent"><div class="d" style="font-size:40px">→</div><div style="font-size:17px;font-weight:600;margin-top:22px">Decidir</div><div style="font-size:14px;color:rgba(255,255,255,.85);margin-top:6px;line-height:1.45">Cotizar, pedir el informe técnico o agendar la visita en un toque.</div></div>
+  </div>
+  <div style="position:absolute;left:72px;bottom:64px;display:flex;gap:40px;font-size:14px;color:var(--muted)">
+    <span><b style="color:#fff;font-weight:600">01</b>&nbsp; Home</span><span><b style="color:#fff;font-weight:600">02</b>&nbsp; Ficha del vehículo</span><span><b style="color:#fff;font-weight:600">03</b>&nbsp; Quiénes somos</span><span><b style="color:#fff;font-weight:600">04</b>&nbsp; Sistema de diseño</span>
+  </div>
+</section>
+
+<!-- 3 DIVISOR HOME -->
+<section class="s">
+  <img src="a/v_montana.jpg" class="photo">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 55%,rgba(0,0,0,.8) 100%)"></div>
+  <div class="bar"><img src="a/emblem.png"><span>01 · Home</span></div>
+  <div style="position:absolute;left:72px;right:72px;bottom:64px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="d" style="font-size:120px;color:#fff;line-height:1">01</div><h2 class="d" style="font-size:44px;margin-top:14px">Home</h2></div>
+    <p class="lead" style="color:rgba(255,255,255,.88);max-width:440px;text-align:right">La primera impresión: pasión, colección y confianza, en un solo recorrido.</p>
+  </div>
+</section>
+
+<!-- 4 HOME DESKTOP -->
+<section class="s">
+  <div class="bar"><img src="a/emblem.png"><span>01 · Home</span></div>
+  <div style="position:absolute;left:72px;top:110px;width:380px">
+    <div class="eb">Portada</div>
+    <h2 class="d" style="font-size:30px;margin-top:16px">Pasión por lo<br>extraordinario.</h2>
+    
+    <div style="display:grid;gap:18px;margin-top:30px">
+      <div class="feat"><div class="ic">1</div><div><b>Hero de marca</b><span>Mensaje claro y acceso directo a la colección.</span></div></div>
+      <div class="feat"><div class="ic">2</div><div><b>Carrusel de marcas</b><span>Lamborghini, Porsche, Ferrari, Audi, BMW.</span></div></div>
+      <div class="feat"><div class="ic">3</div><div><b>Colección con precio</b><span>Cada auto lleva a su propia ficha.</span></div></div>
+    </div>
+  </div>
+  <div class="win" style="left:500px;top:100px;width:870px"><div class="tb"><i></i><i></i><i></i><div class="url">jylsignature.cl</div></div><img src="a/w_home.jpg"></div>
+  <div class="win sm" style="left:540px;top:556px;width:390px;z-index:2"><div class="tb"><i></i><i></i><i></i></div><img src="a/w_marcas.jpg" style="height:150px;object-fit:cover;object-position:50% 12%"></div>
+  <div class="win sm" style="left:950px;top:520px;width:440px;z-index:3"><div class="tb"><i></i><i></i><i></i></div><img src="a/w_coleccion.jpg"></div>
+  <div class="num">04</div>
+</section>
+
+<!-- 5 HOME CONFIANZA -->
+<section class="s light">
+  <div class="bar"><span>J&amp;L Signature Motors</span><span>01 · Home</span></div>
+  <div style="position:absolute;left:72px;top:110px;right:72px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="eb">Elegir con criterio</div><h2 class="d" style="font-size:32px;margin-top:14px">La confianza<br>también se diseña.</h2></div>
+    <p class="lead" style="font-size:16px;max-width:480px;text-align:right">Un estándar de revisión que el cliente puede ver.</p>
+  </div>
+  <div class="win" style="left:72px;top:290px;width:760px"><div class="tb"><i></i><i></i><i></i><div class="url">jylsignature.cl</div></div><img src="a/w_120.jpg"></div>
+  <div style="position:absolute;left:870px;right:72px;top:290px;display:grid;gap:12px">
+    <div class="card" style="padding:22px;display:flex;gap:18px;align-items:center"><div class="d" style="font-size:34px;color:var(--red);width:110px">120</div><div style="font-size:14.5px;color:#55555a;line-height:1.45">puntos de revisión mecánica, estética y documental por auto.</div></div>
+    <div class="card" style="padding:22px;display:flex;gap:18px;align-items:center"><div class="d" style="font-size:34px;color:var(--red);width:110px">1/10</div><div style="font-size:14.5px;color:#55555a;line-height:1.45">De cada 10 autos evaluados, solo uno entra a la vitrina.</div></div>
+    <div class="card" style="padding:22px;display:flex;gap:18px;align-items:center"><div style="width:110px"><span class="pill redp" style="font-size:12px;height:28px">Verificado</span></div><div style="font-size:14.5px;color:#55555a;line-height:1.45">Mantenciones al día, sin siniestros y documentación en regla.</div></div>
+    <div class="card" style="padding:22px;display:flex;gap:18px;align-items:center"><div style="width:110px"><span class="pill dark" style="font-size:12px;height:28px">Mapa</span></div><div style="font-size:14.5px;color:#55555a;line-height:1.45">Ubicación del showroom en Lampa, con acceso a "Cómo llegar".</div></div>
+  </div>
+  <div class="num">05</div>
+</section>
+
+<!-- 6 HOME CELULAR -->
+<section class="s red">
+  <svg class="frame" viewBox="0 0 1412 782" preserveAspectRatio="none"><path d="M28 1 H1384 Q1411 1 1411 28 V700 L1330 781 H28 Q1 781 1 754 V28 Q1 1 28 1Z" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/></svg>
+  <div class="bar"><img src="a/emblem.png"><span>01 · En el celular</span></div>
+  <div style="position:absolute;left:72px;top:150px;width:420px">
+    <div class="eb">Mobile first</div>
+    <h2 class="d" style="font-size:36px;margin-top:16px">Pensada<br>para el<br>celular.</h2>
+    <p class="lead" style="font-size:17px;margin-top:22px">El cliente llega desde Instagram o WhatsApp. Todo se usa con el pulgar, con una barra fija de precio y "Cotizar".</p>
+  </div>
+  <div class="phone" style="left:520px;top:100px"><div class="isl"></div><div class="scr"><img src="a/m2_home.jpg"></div></div>
+  <div class="phone" style="left:830px;top:80px;z-index:2"><div class="isl"></div><div class="scr"><img src="a/m3_product.png"></div></div>
+  <div class="phone" style="left:1120px;top:120px"><div class="isl"></div><div class="scr"><img src="a/m2_sonido.jpg"></div></div>
+</section>
+
+<!-- 7 DIVISOR PRODUCT -->
+<section class="s">
+  <img src="a/v_puentes.jpg" class="photo">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.3) 40%,rgba(0,0,0,0) 60%)"></div>
+  <div class="bar"><img src="a/emblem.png"><span>02 · Ficha del vehículo</span></div>
+  <div style="position:absolute;left:72px;bottom:64px;width:560px">
+    <div class="d" style="font-size:120px;color:#fff;line-height:1">02</div>
+    <h2 class="d" style="font-size:44px;margin-top:14px">Product page</h2>
+    <p class="lead" style="color:rgba(255,255,255,.88);margin-top:16px">La ficha que vende sola. Ejemplo: Audi R8 V10 Plus 2017.</p>
+  </div>
+</section>
+
+<!-- 8 PRODUCT HERO -->
+<section class="s">
+  <div class="bar"><img src="a/emblem.png"><span>02 · Ficha del vehículo</span></div>
+  <div class="win" style="left:72px;top:100px;width:900px"><div class="tb"><i></i><i></i><i></i><div class="url">jylsignature.cl/showroom/audi-r8-v10-plus-2017</div></div><img src="a/w_hero.jpg"></div>
+  <div style="position:absolute;left:1010px;right:72px;top:110px">
+    <div class="eb">Primer pantallazo</div>
+    <h2 class="d" style="font-size:28px;margin-top:16px">Todo lo que<br>importa, arriba.</h2>
+    <p class="lead" style="font-size:16px;margin-top:18px">Nombre, año, km, precio y las cifras clave, sin hacer scroll.</p>
+    <div style="display:grid;gap:10px;margin-top:26px">
+      <div class="card" style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;color:var(--muted)">Precio visible</span><span class="pill redp" style="height:28px;font-size:13px">$180.000.000</span></div>
+      <div class="card" style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;color:var(--muted)">Acciones</span><span style="font-size:14px">Ver en 3D · Compartir</span></div>
+      <div class="card" style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;color:var(--muted)">Llamado</span><span class="pill white" style="height:28px;font-size:13px">Cotizar →</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:72px;top:640px;right:72px;display:flex;gap:10px;flex-wrap:wrap">
+    <span class="pill glass">Vista 360°</span><span class="pill glass">Ingeniería</span><span class="pill glass">Ficha técnica</span><span class="pill glass">Escucha el V10</span><span class="pill glass">Servicios extra</span><span class="pill glass">Aspectos destacados</span><span class="pill glass">Informe técnico</span><span class="pill glass">Cotización</span>
+  </div>
+  <div class="num">08</div>
+</section>
+
+<!-- 9 360 + FICHA -->
+<section class="s light">
+  <div class="bar"><span>J&amp;L Signature Motors</span><span>02 · Para el aficionado</span></div>
+  <div style="position:absolute;left:72px;top:150px;width:380px">
+    <div class="eb">Conocerlo a fondo</div>
+    <h2 class="d" style="font-size:32px;margin-top:14px">Cada ángulo.<br>Cada dato.</h2>
+    <p class="lead" style="font-size:16px;margin-top:18px">El cliente gira el auto en 360° desde su celular y revisa más de 40 datos técnicos antes de venir.</p>
+    <div style="display:grid;gap:14px;margin-top:28px">
+      <div class="feat"><div class="ic">3D</div><div><b>Vista 360°</b><span>Recorre el auto completo.</span></div></div>
+      <div class="feat"><div class="ic">≡</div><div><b>Ficha técnica</b><span>Plano con medidas y 9 grupos de datos.</span></div></div>
+    </div>
+  </div>
+  <div class="phone" style="left:500px;top:96px;z-index:3"><div class="scr" style="background:#fff">
+    <video src="a/r8_360.mp4" poster="a/r8_360_poster.jpg" muted loop playsinline style="position:absolute;left:0;top:70px;width:100%;height:auto"></video>
+    <div style="position:absolute;left:18px;right:18px;top:26px;display:flex;justify-content:space-between;align-items:center;color:#0b0b0c"><div><div class="d" style="font-size:15px">Audi R8 V10 Plus</div><div style="font-size:11px;color:#8a8a8d;margin-top:3px">Vista 360°</div></div><div style="width:30px;height:30px;border-radius:50%;background:#f2f2f0;display:grid;place-items:center;font-size:12px">✕</div></div>
+    <div style="position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:#0b0b0c;color:#fff;font-size:12px;padding:9px 16px;border-radius:99px;white-space:nowrap">↔ Arrastra para girar</div>
+  </div></div>
+  <div class="win" style="left:860px;top:120px;width:510px"><div class="tb"><i></i><i></i><i></i><div class="url">Especificaciones técnicas</div></div><img src="a/w_specs.jpg"></div>
+  <div style="position:absolute;left:860px;top:470px;width:510px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+    <div class="card" style="padding:18px"><div class="d" style="font-size:24px" data-count="9">9</div><div style="font-size:13px;color:#6e6e73;margin-top:8px">grupos de datos</div></div>
+    <div class="card" style="padding:18px"><div class="d" style="font-size:24px" data-count="40" data-suffix="+">40+</div><div style="font-size:13px;color:#6e6e73;margin-top:8px">datos por auto</div></div>
+    <div class="card" style="padding:18px"><div class="d" style="font-size:24px" data-count="360" data-suffix="°">360°</div><div style="font-size:13px;color:#6e6e73;margin-top:8px">en video</div></div>
+  </div>
+  <div class="num">09</div>
+</section>
+
+<!-- 10 INGENIERIA + DESTACADOS -->
+<section class="s">
+  <div class="bar"><img src="a/emblem.png"><span>02 · Contenido</span></div>
+  <div style="position:absolute;left:72px;top:100px;right:72px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="eb">Ingeniería y aspectos destacados</div><h2 class="d" style="font-size:30px;margin-top:14px">Contado como lo<br>cuenta un fanático.</h2></div>
+    <p class="lead" style="font-size:16px;max-width:470px;text-align:right">Motor, caja y frenos en tarjetas, más lo que hace único al modelo.</p>
+  </div>
+  <div class="win" style="left:72px;top:270px;width:640px"><div class="tb"><i></i><i></i><i></i><div class="url">Ingeniería del R8</div></div><img src="a/w_ing.jpg"></div>
+  <div class="win" style="left:728px;top:270px;width:640px"><div class="tb"><i></i><i></i><i></i><div class="url">Aspectos destacados</div></div><img src="a/w_dest2.jpg"></div>
+  <div style="position:absolute;left:72px;bottom:56px;display:flex;gap:10px;align-items:center">
+    <img src="a/c_seg.png" style="height:44px;border-radius:22px">
+    <span style="font-size:14px;color:var(--muted);margin-left:10px">Menú fijo estilo iOS para saltar entre secciones.</span>
+  </div>
+  <div class="num">10</div>
+</section>
+
+<!-- 11 SONIDO -->
+<section class="s">
+  <img src="a/v_porsche.jpg" class="photo" style="opacity:.35;filter:grayscale(.3)">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 50%,rgba(0,0,0,.85) 100%)"></div>
+  <div class="bar"><img src="a/emblem.png"><span>02 · Experiencia de sonido</span></div>
+  <div style="position:absolute;left:72px;top:140px;width:520px">
+    <div class="pill glass" style="background:rgba(0,0,0,.4)"><span class="dot"></span>Grabación real del motor</div>
+    <h2 class="d" style="font-size:40px;margin-top:24px">Escucha<br>el V10.</h2>
+    <p class="lead" style="margin-top:20px">Encender, acelerar y oírlo volver al ralentí. Lo que ninguna foto transmite.</p>
+    <div style="display:grid;gap:14px;margin-top:30px">
+      <div class="feat"><div class="ic">1</div><div><b>Encender</b><span>Arranque y ralentí, con el tacómetro en vivo.</span></div></div>
+      <div class="feat"><div class="ic">2</div><div><b>Acelerar</b><span>Mantener el botón o la barra espaciadora.</span></div></div>
+      <div class="feat"><div class="ic">3</div><div><b>Volumen</b><span>Pensado para escuchar con audífonos.</span></div></div>
+    </div>
+  </div>
+  <div class="win" style="left:650px;top:120px;width:640px"><div class="tb"><i></i><i></i><i></i><div class="url">Escucha el V10</div></div><img src="a/w_sonido.jpg"></div>
+  <div class="phone" style="left:1090px;top:250px;z-index:3;transform:scale(.82);transform-origin:top left"><div class="isl"></div><div class="scr"><img src="a/m2_sonido.jpg"></div></div>
+  <div class="num">11</div>
+</section>
+
+<!-- 12 EXTRAS + COTIZACION -->
+<section class="s light">
+  <div class="bar"><span>J&amp;L Signature Motors</span><span>02 · Servicios extra</span></div>
+  <div style="position:absolute;left:72px;top:100px;width:500px">
+    <div class="eb">Venta adicional</div>
+    <h2 class="d" style="font-size:30px;margin-top:14px">Cada auto suma<br>sus servicios.</h2>
+    <p class="lead" style="font-size:16px;margin-top:18px">Los extras compatibles se suman solos a la cotización.</p>
+  </div>
+  <div class="win" style="left:72px;top:360px;width:620px"><div class="tb"><i></i><i></i><i></i><div class="url">Servicios extra</div></div><img src="a/w_extras2.jpg"></div>
+  <div class="win" style="left:730px;top:100px;width:640px"><div class="tb"><i></i><i></i><i></i><div class="url">Tu cotización</div></div><img src="a/w_cotiz.jpg"></div>
+  <div style="position:absolute;left:730px;right:72px;top:470px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="card" style="padding:0;height:132px;background:#000"><video src="a/detailing.mp4" poster="a/detailing_poster.jpg" muted loop playsinline class="photo"></video><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.8))"></div><div style="position:absolute;left:16px;bottom:12px;color:#fff"><div style="font-size:16px;font-weight:600">Detailing</div><div style="font-size:12.5px;opacity:.8;margin-top:3px">Preparación antes de la entrega</div></div></div>
+    <div class="card" style="padding:0;height:132px"><img src="a/carplay2.jpg" class="photo" style="object-position:50% 68%"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.8))"></div><div style="position:absolute;left:16px;bottom:12px;color:#fff"><div style="font-size:16px;font-weight:600">Apple CarPlay</div><div style="font-size:12.5px;opacity:.8;margin-top:3px">Integración multimedia</div></div></div>
+    <div class="card" style="padding:20px;grid-column:1/3;display:flex;align-items:center;gap:14px"><span class="pill redp" style="height:28px;font-size:12px">Resultado</span><span style="font-size:14px;color:#55555a">Más ticket por venta y un cliente que llega sabiendo qué quiere.</span></div>
+  </div>
+  <div class="num">12</div>
+</section>
+
+<!-- 13 SOLICITUDES -->
+<section class="s">
+  <div class="bar"><img src="a/emblem.png"><span>02 · Solicitudes</span></div>
+  <div style="position:absolute;left:72px;top:100px;right:72px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="eb">De la ficha al showroom</div><h2 class="d" style="font-size:30px;margin-top:14px">Cada interés<br>se vuelve un contacto.</h2></div>
+    <p class="lead" style="font-size:16px;max-width:470px;text-align:right">Tres caminos, siempre a un toque. Llegan por WhatsApp o correo.</p>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:270px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+    <div>
+      <div class="win" style="position:relative"><div class="tb"><i></i><i></i><i></i></div><img src="a/w_informe.jpg" style="height:240px;object-fit:cover;object-position:100% 0"></div>
+      <div class="feat" style="margin-top:22px"><div class="step">1</div><div><b>Informe técnico</b><span>Inspección, mantenciones y respaldos del auto.</span></div></div>
+    </div>
+    <div>
+      <div class="win" style="position:relative"><div class="tb"><i></i><i></i><i></i></div><img src="a/w_cotiz.jpg" style="height:240px;object-fit:cover;object-position:100% 0"></div>
+      <div class="feat" style="margin-top:22px"><div class="step">2</div><div><b>Cotización</b><span>Auto, extras y total. Se responde con precio final.</span></div></div>
+    </div>
+    <div>
+      <div class="card" style="height:274px;border:0"><img src="a/oficina.jpg" class="photo" style="object-position:30% 50%"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%)"></div>
+        <div style="position:absolute;right:16px;bottom:16px;width:210px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-radius:18px;padding:14px;color:#0b0b0c">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8d">Visita privada</div>
+          <div style="font-size:15px;font-weight:600;margin-top:4px">Sáb 12 · Lampa</div>
+          <div style="display:flex;gap:6px;margin-top:10px"><span style="font-size:12px;padding:5px 9px;border-radius:99px;background:#f2f2f0">10:00</span><span style="font-size:12px;padding:5px 9px;border-radius:99px;background:#b3121b;color:#fff">11:30</span><span style="font-size:12px;padding:5px 9px;border-radius:99px;background:#f2f2f0">16:00</span></div>
+          <div style="margin-top:10px;height:32px;border-radius:99px;background:#0b0b0c;color:#fff;font-size:13px;display:grid;place-items:center">Agendar visita</div>
+        </div></div>
+      <div class="feat" style="margin-top:22px"><div class="step">3</div><div><b>Agendar visita</b><span>Elige día y hora. El auto te espera listo.</span></div></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:72px;bottom:52px;display:flex;align-items:center;gap:16px"><img src="a/c_bar.png" style="height:50px;border-radius:25px"><span style="font-size:14px;color:var(--muted)">Barra fija: precio, Agendar visita y Cotizar, siempre visibles.</span></div>
+  <div class="num">13</div>
+</section>
+
+<!-- CAMARA -->
+<section class="s">
+  <video src="a/camara.mp4" poster="a/camara_poster.jpg" muted loop playsinline class="photo" style="opacity:.28;filter:blur(2px)"></video>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.75) 45%,rgba(0,0,0,.55) 100%)"></div>
+  <div class="bar"><img src="a/emblem.png"><span>02 · Cámara conectada</span></div>
+  <div style="position:absolute;left:72px;top:150px;width:480px">
+    <div class="pill glass" style="background:rgba(0,0,0,.4)"><span class="dot live"></span>En vivo · acceso privado</div>
+    <h2 class="d" style="font-size:38px;margin-top:24px">Tu auto,<br>en vivo.</h2>
+    <p class="lead" style="margin-top:20px">Mientras su auto está en el taller, el cliente ve en tiempo real lo que le hacen, desde su celular.</p>
+    <div style="display:grid;gap:14px;margin-top:30px">
+      <div class="feat"><div class="ic">1</div><div><b>Acceso privado</b><span>Un link personal por cada auto.</span></div></div>
+      <div class="feat"><div class="ic">2</div><div><b>Transparencia total</b><span>Detailing, instalaciones y preparación.</span></div></div>
+      <div class="feat"><div class="ic">3</div><div><b>Confianza que vende</b><span>Nadie más en el mercado lo ofrece.</span></div></div>
+    </div>
+  </div>
+  <div class="phone" style="left:640px;top:92px;z-index:3"><div class="scr" style="background:#0b0b0c">
+    <div style="position:absolute;left:18px;right:18px;top:24px;display:flex;justify-content:space-between;align-items:center"><img src="a/emblem.png" style="height:24px;width:auto;object-fit:contain"><span class="pill" style="height:24px;padding:0 10px;font-size:10.5px;background:rgba(179,18,27,.2);color:#ff5a5f"><span class="dot live" style="width:6px;height:6px"></span>EN VIVO</span></div>
+    <div style="position:absolute;left:18px;top:70px;font-size:11px;color:#8a8a8d;letter-spacing:.06em;text-transform:uppercase">Tu auto</div>
+    <div class="d" style="position:absolute;left:18px;top:88px;font-size:16px">Ferrari 488 Pista</div>
+    <div style="position:absolute;left:10px;right:10px;top:126px;height:149px;border-radius:16px;overflow:hidden;background:#000"><video src="a/camara.mp4" poster="a/camara_poster.jpg" muted loop playsinline style="width:100%;height:100%;object-fit:cover"></video></div>
+    <div style="position:absolute;left:18px;right:18px;top:296px;display:grid;gap:12px;font-size:12.5px">
+      <div style="display:flex;gap:10px;align-items:center"><span style="width:20px;height:20px;border-radius:50%;background:#2c2c2e;display:grid;place-items:center;font-size:10px">✓</span><span style="color:#a3a3a3">Recepción · 09:30</span></div>
+      <div style="display:flex;gap:10px;align-items:center"><span style="width:20px;height:20px;border-radius:50%;background:var(--red);display:grid;place-items:center"><span class="dot live" style="background:#fff;width:6px;height:6px"></span></span><span>Detailing · en curso</span></div>
+      <div style="display:flex;gap:10px;align-items:center"><span style="width:20px;height:20px;border-radius:50%;border:1px solid #3a3a3c"></span><span style="color:#6b6b6e">Entrega · 18:00</span></div>
+    </div>
+    <div style="position:absolute;left:12px;right:12px;bottom:16px;height:44px;border-radius:22px;background:#f2f2f0;color:#000;display:grid;place-items:center;font-size:13px;font-weight:500">Escribir al taller</div>
+  </div></div>
+  <div class="win" style="left:960px;top:200px;width:420px;z-index:2"><div class="tb"><i></i><i></i><i></i><div class="url">CAM 02 · Detailing</div></div><video src="a/camara.mp4" poster="a/camara_poster.jpg" muted loop playsinline style="display:block;width:100%"></video></div>
+  <div class="num">14</div>
+</section>
+
+<!-- TRANSPORTE -->
+<section class="s">
+  <img src="a/transporte2.jpg" class="photo" style="object-position:50% 55%">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 58%,rgba(0,0,0,.88) 100%)"></div>
+  <div class="bar"><img src="a/emblem.png"><span>02 · Transporte propio</span></div>
+  <div style="position:absolute;left:72px;right:72px;bottom:64px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="eb" style="color:rgba(255,255,255,.75)">Despacho J&amp;L</div><h2 class="d" style="font-size:38px;margin-top:14px">De nuestro showroom<br>a tu puerta.</h2></div>
+    <div style="display:flex;gap:10px"><span class="pill glass" style="background:rgba(0,0,0,.45)">Camión cerrado</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Sin kilómetros extra</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Todo Chile</span></div>
+  </div>
+</section>
+
+<!-- 14 DIVISOR NOSOTROS -->
+<section class="s">
+  <img src="a/v_desierto2.jpg" class="photo">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75) 100%)"></div>
+  <div class="bar"><img src="a/emblem.png"><span>03 · Quiénes somos</span></div>
+  <div style="position:absolute;left:72px;right:72px;bottom:64px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="d" style="font-size:120px;color:#fff;line-height:1">03</div><h2 class="d" style="font-size:44px;margin-top:14px">Quiénes somos</h2></div>
+    <p class="lead" style="color:rgba(255,255,255,.9);max-width:440px;text-align:right">La boutique detrás de cada auto.</p>
+  </div>
+</section>
+
+<!-- 15 NOSOTROS -->
+<section class="s light">
+  <div class="bar"><span>J&amp;L Signature Motors</span><span>03 · Quiénes somos</span></div>
+  <div class="phone" style="left:220px;top:92px;transform:scale(1.0)"><div class="isl"></div><div class="scr"><img src="a/m2_nosotros.jpg"></div></div>
+  <div style="position:absolute;left:640px;top:200px;width:620px">
+    <div class="eb">La boutique</div>
+    <h2 class="d" style="font-size:38px;margin-top:16px">Un café.<br>Tiempo para<br>decidir.</h2>
+    <p class="lead" style="margin-top:22px">Quiénes son, cómo atienden y una invitación directa a visitar el showroom de Lampa.</p>
+    <div style="display:flex;gap:10px;margin-top:28px"><span class="pill dark">Garantía</span><span class="pill dark">Financiamiento</span><span class="pill dark">Visita con café</span></div>
+  </div>
+  <div class="num">15</div>
+</section>
+
+<!-- 16 SERVICIOS -->
+<section class="s">
+  <img src="a/v_taller.jpg" class="photo">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.6) 38%,rgba(0,0,0,.1) 70%)"></div>
+  <div class="bar"><img src="a/emblem.png"><span>03 · Servicios</span></div>
+  <div style="position:absolute;left:72px;top:130px;width:560px">
+    <div class="eb">Más allá de la venta</div>
+    <h2 class="d" style="font-size:36px;margin-top:16px">Todo lo que tu<br>auto necesita.</h2>
+    <p class="lead" style="margin-top:20px;color:rgba(255,255,255,.85)">Cada servicio con su propia foto a pantalla completa y cotización a medida.</p>
+  </div>
+  <div style="position:absolute;left:72px;bottom:64px;display:grid;grid-template-columns:repeat(4,200px);gap:12px">
+    <div class="card glass" style="padding:18px;border-radius:20px;background:rgba(0,0,0,.45)"><div style="font-size:16px;font-weight:600">Detailing</div><div style="font-size:13px;color:rgba(255,255,255,.75);margin-top:6px">Cuidado estético</div></div>
+    <div class="card glass" style="padding:18px;border-radius:20px;background:rgba(0,0,0,.45)"><div style="font-size:16px;font-weight:600">Escapes Novitec</div><div style="font-size:13px;color:rgba(255,255,255,.75);margin-top:6px">Por modelo</div></div>
+    <div class="card glass" style="padding:18px;border-radius:20px;background:rgba(0,0,0,.45)"><div style="font-size:16px;font-weight:600">Apple CarPlay</div><div style="font-size:13px;color:rgba(255,255,255,.75);margin-top:6px">Multimedia</div></div>
+    <div class="card glass" style="padding:18px;border-radius:20px;background:rgba(0,0,0,.45)"><div style="font-size:16px;font-weight:600">Transporte</div><div style="font-size:13px;color:rgba(255,255,255,.75);margin-top:6px">Camión cerrado</div></div>
+  </div>
+  <div class="win" style="right:72px;top:110px;width:460px"><div class="tb"><i></i><i></i><i></i><div class="url">Detailing · J&amp;L</div></div><video src="a/detailing.mp4" poster="a/detailing_poster.jpg" muted loop playsinline style="display:block;width:100%"></video></div>
+  <div class="num">16</div>
+</section>
+
+<!-- 17 SISTEMA DE DISEÑO -->
+<section class="s light">
+  <div class="bar"><span>J&amp;L Signature Motors</span><span>04 · Sistema de diseño</span></div>
+  <div style="position:absolute;left:72px;top:100px;width:520px">
+    <div class="eb">Lenguaje visual</div>
+    <h2 class="d" style="font-size:30px;margin-top:14px">Precisión de<br>auto. Simpleza<br>de iPhone.</h2>
+    <p class="lead" style="font-size:16px;margin-top:18px">Códigos de iOS que el cliente ya conoce. Negro de base, rojo para lo importante.</p>
+  </div>
+  <div style="position:absolute;left:72px;top:470px;width:520px">
+    <div class="eb" style="margin-bottom:12px">Colores</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+      <div class="sw" style="background:#000"><span style="color:#fff">Negro<br>#000000</span></div>
+      <div class="sw" style="background:#b3121b"><span style="color:#fff">Rojo<br>acento</span></div>
+      <div class="sw" style="background:#f2f2f0;box-shadow:inset 0 0 0 1px #ddd"><span>Marfil<br>#F2F2F0</span></div>
+      <div class="sw" style="background:#a3a3a3"><span style="color:#fff">Gris<br>#A3A3A3</span></div>
+    </div>
+    <div class="eb" style="margin:22px 0 10px">Tipografía</div>
+    <div style="display:flex;gap:28px;align-items:baseline"><span class="d" style="font-size:26px">Michroma</span><span style="font-size:14px;color:#6e6e73">Títulos, en mayúsculas &nbsp;·&nbsp; Satoshi para el texto</span></div>
+  </div>
+  <div style="position:absolute;left:660px;right:72px;top:100px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="card" style="padding:22px;background:#0b0b0c;color:#fff;height:150px"><div class="eb">Isla de navegación</div><img src="a/c_nav.png" style="height:62px;margin-top:20px;border-radius:16px"></div>
+    <div class="card" style="padding:22px;height:150px"><div class="eb">Botones píldora</div><div style="display:flex;gap:8px;margin-top:30px"><span class="pill dark" style="height:42px;padding:0 20px">Agendar visita</span><span class="pill" style="height:42px;width:42px;padding:0;justify-content:center;background:#0b0b0c;color:#fff">→</span><span class="pill" style="height:42px;padding:0 18px;box-shadow:inset 0 0 0 1px #0b0b0c">Agregar +</span></div></div>
+    <div class="card" style="padding:22px;background:#0b0b0c;color:#fff;grid-column:1/3;height:130px"><div class="eb">Control segmentado</div><img src="a/c_seg.png" style="height:50px;margin-top:20px;border-radius:25px"></div>
+    <div class="card" style="padding:22px;background:#0b0b0c;color:#fff;grid-column:1/3;height:140px"><div class="eb">Barra de acción fija</div><img src="a/c_bar.png" style="height:56px;margin-top:20px;border-radius:28px"></div>
+    <div class="card" style="padding:22px;height:150px"><div class="eb">Tarjetas</div><div style="display:flex;gap:10px;margin-top:20px"><div style="width:70px;height:70px;border-radius:22px;background:#f2f2f0"></div><div style="width:70px;height:70px;border-radius:22px;background:#0b0b0c"></div><div style="width:70px;height:70px;border-radius:22px;background:var(--red)"></div></div></div>
+    <div class="card" style="padding:22px;height:150px;background:var(--grad);color:#fff"><div class="eb" style="color:rgba(255,255,255,.8)">Degradado firma</div><div style="font-size:13.5px;margin-top:22px;line-height:1.45;color:rgba(255,255,255,.9)">Rojo a negro, con marco biselado. Portadas, ficha y footer.</div></div>
+  </div>
+  <div class="num">17</div>
+</section>
+
+<!-- 18 CELULAR 2 -->
+<section class="s">
+  <div class="bar"><img src="a/emblem.png"><span>04 · Consistencia</span></div>
+  <div style="position:absolute;left:72px;top:150px;width:420px">
+    <div class="eb">Celular</div>
+    <h2 class="d" style="font-size:34px;margin-top:16px">Completa<br>en la mano.</h2>
+    <p class="lead" style="font-size:17px;margin-top:22px">Todo el contenido, ordenado para una mano.</p>
+  </div>
+  <div class="phone" style="left:520px;top:90px"><div class="isl"></div><div class="scr"><img src="a/m_ing.jpg"></div></div>
+  <div class="phone" style="left:830px;top:110px"><div class="isl"></div><div class="scr"><img src="a/m_extras.jpg"></div></div>
+  <div class="phone" style="left:1120px;top:90px"><div class="isl"></div><div class="scr"><img src="a/m_nosotros.jpg"></div></div>
+  <div class="num">18</div>
+</section>
+
+<!-- RESUMEN -->
+<section class="s">
+  <img src="a/cenital_full.jpg" class="photo" style="object-position:50% 50%">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.62) 30%,rgba(0,0,0,0) 42%,rgba(0,0,0,0) 58%,rgba(0,0,0,.62) 70%,rgba(0,0,0,.88) 100%)"></div>
+  <div class="bar"><img src="a/emblem.png"><span>05 · Resumen</span></div>
+  <div style="position:absolute;left:72px;top:120px;width:380px">
+    <div class="eb">Todo lo que incluye</div>
+    <h2 class="d" style="font-size:30px;margin-top:14px">Una web<br>completa.</h2>
+    <div class="eb" style="margin-top:34px;color:rgba(255,255,255,.6)">6 páginas</div>
+    <div style="display:grid;gap:10px;margin-top:14px">
+      <div class="card glass" style="padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.45);display:flex;gap:14px;align-items:center"><span class="d" style="font-size:14px;color:#ff4b52">01</span><span style="font-size:15px;font-weight:600">Home</span></div>
+      <div class="card glass" style="padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.45);display:flex;gap:14px;align-items:center"><span class="d" style="font-size:14px;color:#ff4b52">02</span><span style="font-size:15px;font-weight:600">Showroom</span></div>
+      <div class="card glass" style="padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.45);display:flex;gap:14px;align-items:center"><span class="d" style="font-size:14px;color:#ff4b52">03</span><span style="font-size:15px;font-weight:600">Ficha de cada auto</span></div>
+      <div class="card glass" style="padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.45);display:flex;gap:14px;align-items:center"><span class="d" style="font-size:14px;color:#ff4b52">04</span><span style="font-size:15px;font-weight:600">Servicios</span></div>
+      <div class="card glass" style="padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.45);display:flex;gap:14px;align-items:center"><span class="d" style="font-size:14px;color:#ff4b52">05</span><span style="font-size:15px;font-weight:600">Quiénes somos</span></div>
+      <div class="card glass" style="padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.45);display:flex;gap:14px;align-items:center"><span class="d" style="font-size:14px;color:#ff4b52">06</span><span style="font-size:15px;font-weight:600">Contacto</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;right:72px;top:120px;width:380px">
+    <div class="eb" style="text-align:right">Experiencia</div>
+    <h2 class="d" style="font-size:30px;margin-top:14px;text-align:right">12 funciones<br>que venden.</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:34px">
+      <span class="pill glass" style="background:rgba(0,0,0,.45)">Vista 360° en video</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Escucha el motor</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Ficha técnica con plano</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Ingeniería y destacados</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Servicios extra</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Cotización en línea</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Informe técnico</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Agendar visita</span><span class="pill redp">Cámara en vivo</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Transporte propio</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Barra fija de compra</span><span class="pill glass" style="background:rgba(0,0,0,.45)">Diseño iOS para celular</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.7)"><span>Escritorio y celular</span><span>Lista para vender desde el primer día</span></div>
+</section>
+
+<!-- PRECIO -->
+<section class="s red">
+  <svg class="frame" viewBox="0 0 1412 782" preserveAspectRatio="none"><path d="M28 1 H1384 Q1411 1 1411 28 V700 L1330 781 H28 Q1 781 1 754 V28 Q1 1 28 1Z" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/></svg>
+  <div class="bar"><img src="a/emblem.png"><span>05 · Inversión</span></div>
+  <div style="position:absolute;left:72px;top:110px;width:560px">
+    <div class="eb">Proyecto web · pago único</div>
+    <h2 class="d" style="font-size:32px;margin-top:14px">Una vitrina que<br>trabaja 24/7.</h2>
+    <p class="lead" style="font-size:16px;margin-top:16px">Diseño, desarrollo y lanzamiento de la web completa, lista para vender desde el primer día.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:30px;font-size:15px">
+      <div class="check"><span class="ck">✓</span>6 páginas a medida</div><div class="check"><span class="ck">✓</span>Fichas de vehículo</div>
+      <div class="check"><span class="ck">✓</span>Video 360° y sonido</div><div class="check"><span class="ck">✓</span>Cotización y extras</div>
+      <div class="check"><span class="ck">✓</span>Informe y agenda</div><div class="check"><span class="ck">✓</span>Cámara en vivo</div>
+      <div class="check"><span class="ck">✓</span>Diseño iOS para celular</div><div class="check"><span class="ck">✓</span>SEO base y publicación</div>
+    </div>
+  </div>
+  <div class="card" style="position:absolute;left:720px;right:72px;top:150px;height:470px;padding:40px;background:#0b0b0c;border-color:rgba(255,255,255,.12)">
+    <div class="eb">Inversión total</div>
+    <div style="display:flex;align-items:baseline;gap:8px;margin-top:22px"><span class="d" style="font-size:44px">$</span><span class="d" style="font-size:72px">2.000.000</span></div>
+    <div style="font-size:16px;color:#a3a3a3;margin-top:8px">+ IVA · pago único</div>
+    <div style="display:flex;align-items:center;gap:14px;margin:30px 0"><span style="flex:1;height:1px;background:rgba(255,255,255,.12)"></span><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a3a3a3">o en cuotas</span><span style="flex:1;height:1px;background:rgba(255,255,255,.12)"></span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px 24px">
+      <div><div style="font-size:14px;color:#a3a3a3">3 cuotas de</div><div style="display:flex;align-items:baseline;gap:6px;margin-top:6px"><span class="d" style="font-size:26px">$</span><span class="d" style="font-size:38px">666.667</span><span style="font-size:14px;color:#a3a3a3;margin-left:6px">+ IVA</span></div></div>
+      <span class="pill redp" style="height:32px;font-size:13px">Sin interés</span>
+    </div>
+  </div>
+</section>
+
+<!-- MANTENIMIENTO -->
+<section class="s light">
+  <div class="bar"><span>J&amp;L Signature Motors</span><span>05 · Mantenimiento</span></div>
+  <div style="position:absolute;left:72px;top:110px;width:560px">
+    <div class="eb">Después del lanzamiento</div>
+    <h2 class="d" style="font-size:32px;margin-top:14px">Siempre al día,<br>sin preocuparte.</h2>
+    <p class="lead" style="font-size:16px;margin-top:16px">Cada auto nuevo, cada foto y cada cambio lo hacemos nosotros. Ustedes solo venden.</p>
+    <div style="display:grid;gap:16px;margin-top:32px;font-size:16px">
+      <div class="check"><span class="ck">✓</span>Carga de nuevos autos y productos</div>
+      <div class="check"><span class="ck">✓</span>Nuevas visuales y videos</div>
+      <div class="check"><span class="ck">✓</span>Rediseños y ajustes de secciones</div>
+      <div class="check"><span class="ck">✓</span>Hosting, seguridad y soporte</div>
+    </div>
+  </div>
+  <div class="card" style="position:absolute;left:720px;right:72px;top:190px;height:330px;padding:40px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="eb">Mantenimiento mensual de la web</div><span class="pill redp" style="height:32px;font-size:13px">2 meses gratis</span></div>
+    <div style="display:flex;align-items:baseline;gap:8px;margin-top:22px"><span class="d" style="font-size:44px">$</span><span class="d" style="font-size:72px">80.000</span></div>
+    <div style="font-size:16px;color:#6e6e73;margin-top:8px">+ IVA al mes</div>
+    <div style="position:absolute;left:40px;right:40px;bottom:36px;font-size:12.5px;color:#8a8a8d">Los detalles del plan se estipulan en el contrato.</div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="s">
+  <img src="a/v_porsche.jpg" class="photo" style="object-position:70% 50%">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.6) 40%,rgba(0,0,0,0) 70%)"></div>
+  <svg class="frame" viewBox="0 0 1412 782" preserveAspectRatio="none"><path d="M28 1 H1384 Q1411 1 1411 28 V700 L1330 781 H28 Q1 781 1 754 V28 Q1 1 28 1Z" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/></svg>
+  <div class="bar"><span></span><span>Siguiente paso</span></div>
+  <div style="position:absolute;left:72px;top:120px;width:620px">
+    <div class="pill glass" style="background:rgba(0,0,0,.35)"><span class="dot"></span>Luz verde</div>
+    <h2 class="d" style="font-size:48px;margin-top:24px">Empecemos.</h2>
+    <p style="font-size:19px;font-weight:300;color:rgba(255,255,255,.9);margin-top:18px;line-height:1.5">Tres pasos para salir a la ruta:</p>
+    <div style="display:grid;gap:12px;margin-top:18px;font-size:16px">
+      <div style="display:flex;gap:14px;align-items:center"><span class="step">1</span>Aprobación del diseño</div>
+      <div style="display:flex;gap:14px;align-items:center"><span class="step">2</span>Carga del catálogo y fotos</div>
+      <div style="display:flex;gap:14px;align-items:center"><span class="step">3</span>Lanzamiento en jylsignature.cl</div>
+    </div>
+    <a class="pill" href="https://jyl-signature.pages.dev/showroom/audi-r8-v10-plus-2017/" style="margin-top:32px;height:50px;padding:0 26px;font-size:16px;background:var(--red);color:#fff;text-decoration:none">Ver product page →</a>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;bottom:56px;display:flex;align-items:center;gap:28px;border-top:1px solid rgba(255,255,255,.2);padding-top:22px">
+    <img src="a/wordmark.png" style="height:40px"><span style="width:1px;height:34px;background:rgba(255,255,255,.3)"></span><span class="orm big"><img src="a/ormiga.png"><span><b>ORMIGA</b><i>PARTNER</i></span></span><span style="margin-left:auto;font-size:13px;color:rgba(255,255,255,.65)">Diseño y desarrollo web</span>
+  </div>
+</section>
+</div>
+<div id="glow"></div>
+</div>
+<div id="isl"><img src="a/emblem.png" alt=""><span class="t">J&amp;L Signature Motors</span><span class="n"></span></div>
+<div id="prog"></div><div id="ctr"></div>
+<div id="nav"><button id="bp" aria-label="Anterior">←</button><button id="bn" aria-label="Siguiente">→</button></div>
+<div id="hint">← → para avanzar · F pantalla completa</div>
+<div id="rot"><img src="a/wordmark.png" alt=""><div class="ph"></div><b>Gira tu celular</b><div>La presentación está pensada para verse en horizontal.</div><small>J&amp;L Signature Motors · Ormiga Partner</small></div>
+<div id="intro"><div class="lg"><img class="o" src="a/ormiga.png" alt="Ormiga Partner"><div class="tx">Ormiga Partner presenta</div><div class="ln"></div><img class="jl" src="a/wordmark.png" alt="J&amp;L Signature Motors"></div></div>
+<script>
+{
+const print=/print/.test(location.search);
+const S=[...document.querySelectorAll('.s')];
+S.forEach((s,i)=>{const n=s.querySelector('.num');if(n)n.textContent=String(i+1).padStart(2,'0')});
+if(print){['isl','prog','ctr','nav','hint','intro','glow'].forEach(id=>{const e=document.getElementById(id);e&&e.remove()});S.forEach(s=>s.querySelectorAll('video').forEach(v=>{v.removeAttribute('src');v.load()}))}
+else{
+document.documentElement.classList.add('deck');
+const stage=document.getElementById('stage');
+const fit=()=>{const W=document.documentElement.clientWidth,H=document.documentElement.clientHeight;const k=Math.min(W/1440,H/810);stage.style.transform='translate(-50%,-50%) scale('+k+')'};fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));
+// capítulos para la isla
+let chap='Portada';const CH=S.map(s=>{const b=s.querySelector('.bar span:last-child');let t=b?b.textContent.trim():'';if(t&&!/presentado/i.test(t))chap=t.replace(/^\d+\s·\s/,'');return chap});
+// dividir titulares en palabras
+function split(el){const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=p;w.appendChild(i);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el);el.classList.add('split')}
+const SEL='.bar,.eb,h1,h2,.d,.lead,p,.pill,.feat,.card,.win,.phone,.group,.sw,.check,.step,.orm';
+S.forEach(s=>{
+  const cands=[...s.querySelectorAll(SEL)].filter(e=>!e.closest('.phone .scr')&&!e.closest('.win')||e.matches('.win,.phone'));
+  const picked=cands.filter(e=>!cands.some(o=>o!==e&&o.contains(e)&&!o.matches('.bar')));
+  let i=0,base=.3;
+  picked.forEach(e=>{
+    if(e.closest('.bar')&&!e.matches('.bar'))return;
+    e.classList.add('an');
+    const inl=e.style.transform;
+    if(e.matches('.win'))e.classList.add('win');
+    else if(e.matches('.phone')){e.classList.add('ph');if(i%2)e.classList.add('r')}
+    else if(e.matches('.card,.pill,.sw,.group,.step'))e.classList.add('pop');
+    else if(e.matches('.feat,.check'))e.classList.add('side');
+    else e.classList.add('up');
+    e.style.setProperty('--d',(base+i*0.075).toFixed(3)+'s');i++;
+    if(e.matches('h1,h2,.d')&&!e.children.length||e.matches('h1,h2')){split(e);e.querySelectorAll('.w>span').forEach((w,j)=>w.style.setProperty('--wd',(base+(i-1)*0.075+j*0.06).toFixed(3)+'s'));}
+    if(!inl&&e.matches('.win,.phone'))e.classList.add('px'),e.style.setProperty('--pz',e.matches('.phone')?'-14px':'8px');
+  });
+  s.querySelectorAll(':scope > img.photo, :scope > video.photo').forEach(p=>p.classList.add('kb'));
+});
+// contadores
+function countUp(s){s.querySelectorAll('.d,.v').forEach(el=>{if(el.querySelector('*:not(small)'))return;const node=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!node)return;const m=node.textContent.trim().match(/^(\d{1,3}(?:\.\d{3})*|\d+)(,\d+)?([°+]?)$/);if(!m)return;const raw=m[1].replace(/\./g,''),dec=m[2]?m[2].length-1:0,to=parseFloat(raw+(m[2]?'.'+m[2].slice(1):'')),pad=m[1].length===2&&m[1][0]==='0';const fmt=v=>{let t=dec?v.toFixed(dec).replace('.',','):String(Math.round(v));if(!dec&&raw.length>3)t=Math.round(v).toLocaleString('es-CL');if(pad)t=t.padStart(2,'0');return t+m[3]};const t0=performance.now()+350;const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1500)),e=1-Math.pow(1-p,4);node.textContent=fmt(to*e);if(p<1)requestAnimationFrame(f)};node.textContent=fmt(0);requestAnimationFrame(f)})}
+// isla
+const isl=document.getElementById('isl'),it=isl.querySelector('.t'),inn=isl.querySelector('.n');
+function setIsl(n){const t=CH[n];if(it.textContent!==t){it.classList.add('sw');setTimeout(()=>{it.textContent=t;it.classList.remove('sw')},280)}inn.textContent=String(n+1).padStart(2,'0')}
+// parallax
+addEventListener('pointermove',e=>{stage.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));stage.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))});
+const glow=document.getElementById('glow');
+let cur=-1,busy=0;
+function go(n,instant){n=Math.max(0,Math.min(S.length-1,n));if(n===cur)return;const back=n<cur;
+  if(cur>=0){const o=S[cur];o.classList.remove('on','in','back');o.classList.add('leaving');if(back)o.classList.add('back');o.querySelectorAll('video').forEach(v=>v.pause());setTimeout(()=>o.classList.remove('leaving','back'),1300)}
+  const s=S[n];s.classList.remove('leaving','back');void s.offsetWidth;
+  if(!instant){s.classList.add('in');if(back)s.classList.add('back');setTimeout(()=>s.classList.remove('in','back'),1350)}
+  s.classList.add('on');
+  s.querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});setIsl(n);
+  cur=n;document.getElementById('prog').style.width=((n+1)/S.length*100)+'%';document.getElementById('ctr').textContent=String(n+1).padStart(2,'0')+' / '+String(S.length).padStart(2,'0');
+  try{history.replaceState(null,'','#'+(n+1))}catch(e){}}
+let lock=0;function step(d){const t=Date.now();if(t-lock<800)return;lock=t;go(cur+d);document.getElementById('hint').style.opacity=0}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();step(1)}if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();step(-1)}if(e.key==='f'||e.key==='F'){const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).catch(()=>{})}});
+document.getElementById('bn').onclick=()=>step(1);document.getElementById('bp').onclick=()=>step(-1);
+addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>30)step(e.deltaY>0?1:-1)},{passive:true});
+let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)step(dx<0?1:-1);x0=null});
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+const h=parseInt(location.hash.slice(1)),start=isNaN(h)?0:h-1;
+const intro=document.getElementById('intro');
+const endIntro=()=>{if(intro.classList.contains('open'))return;intro.classList.add('open');go(start,true);setTimeout(()=>intro.remove(),1300)};
+if(start===0){intro.addEventListener('click',endIntro);setTimeout(endIntro,3300)}else{intro.remove();go(start,true)}
+}
+}
+</script>
+</body>
+</html>
