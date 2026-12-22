@@ -16,9 +16,10 @@ function fit(){
   app.style.transform = ROT ? `translateX(${w}px) rotate(90deg)` : 'none';
   const r = W/H;
   DW = r > 16/9 ? Math.min(Math.round(1080*r), 2700) : 1920;
-  deck.style.width = DW+'px';
-  SCALE = Math.min(W/DW, H/1080);
-  deck.style.transform = `translate(${(W-DW*SCALE)/2}px,${(H-1080*SCALE)/2}px) scale(${SCALE})`;
+  const DH = r < 16/9 ? Math.min(Math.round(1920/r), 1500) : 1080;
+  deck.style.width = DW+'px'; deck.style.height = DH+'px'; deck.style.setProperty('--dh', DH+'px');
+  SCALE = Math.min(W/DW, H/DH);
+  deck.style.transform = `translate(${(W-DW*SCALE)/2}px,${(H-DH*SCALE)/2}px) scale(${SCALE})`;
 }
 const note = $('#rotnote');
 function updNote(){ (ready && PH && !forceRot) ? note.classList.remove('hidden') : note.classList.add('hidden'); }
