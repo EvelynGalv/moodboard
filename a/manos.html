@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manos en zigzag</title>
+<style>
+  html,body{margin:0;height:100%;background:#f7e9d3;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh;height:100dvh}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Patrón de manos que se pasan un aro en zigzag vertical"></canvas>
+<script>
+/* ========= AJUSTES ========= */
+const TINTA  = '#5c0716';
+const FONDO  = '#f7e9d3';
+const CICLO  = 1.9;    // segundos por pase (más alto = más lento)
+const GIRO   = 27;     // grados que se estira la muñeca al lanzar
+const CASCADA = 0.00012; // desfase de arriba hacia abajo (0 = todas a la vez)
+
+/* ========= COMPOSICIÓN (medidas del patrón original) ========= */
+const ALTO = 1448, ANCHO = 1086, PX = 418, PY = 471.5, ESC = .97/6;
+// dos cadenas de zigzag; cada una: mano hacia arriba (u) y mano hacia abajo (d)
+const CADENAS = [{u:[128,408],d:[316,322]},{u:[363,180],d:[545,88]}];
+
+/* ========= DIBUJO (unidades del motivo) ========= */
+const O = [478,470], BOLA = [490,1240], RB = 135, WB = 34;
+const rad = g => g*Math.PI/180;
+const P = d => new Path2D(d);
+
+const aro = new Path2D();
+aro.arc(478,470,398,0,7); aro.closePath();
+aro.moveTo(484+343,469); aro.arc(484,469,343,0,7); aro.closePath();
+
+const creciente = P('M395 738C270 690 194 590 194 470C194 312 325 191 482 191C612 191 706 262 760 366C694 292 634 254 566 234C640 262 672 300 690 340L640 330C600 262 540 238 474 238C340 238 235 340 235 470C235 566 290 650 372 694Z');
+
+const interior = P('M398 764C470 600 540 500 640 480L600 700L528 730Z');
+const forro    = P('M432 737C462 706 492 694 524 690L530 716C500 722 470 728 432 737Z');
+
+const DEDOS = 'C684 1346 716 1336 750 1290C780 1296 800 1268 824 1220C850 1230 866 1200 884 1164C900 1132 916 1112 917 1084C920 1030 912 980 894 920C872 840 836 760 806 676C784 620 748 560 712 500C700 474 688 448 676 410';
+const contorno = P('M664 1334'+DEDOS), N_DEDOS = DEDOS.match(/-?\d+/g).map(Number);
+// silueta de la mano: el pulgar se abre "ap" grados y la membrana lo sigue en una sola curva
+const memoria=[];
+function silueta(f){
+  const m=Math.round(f*60); if(memoria[m]) return memoria[m];
+  const ap=m/60*8;
+  const c=Math.cos(rad(ap)),n=Math.sin(rad(ap));
+  const q=(x,y)=>[512+(x-512)*c-(y-830)*n,830+(x-512)*n+(y-830)*c];
+  const pt=(g)=>[BOLA[0]+RB*Math.cos(rad(g)),BOLA[1]+RB*Math.sin(rad(g))];
+  const A=pt(-125),B=pt(-12),K=RB*4/3*Math.tan(rad(113/4));
+  const A1=[A[0]-K*Math.sin(rad(-125)),A[1]+K*Math.cos(rad(-125))], B1=[B[0]+K*Math.sin(rad(-12)),B[1]-K*Math.cos(rad(-12))];
+  const izq=p=>{p.moveTo(600,420);p.bezierCurveTo(545,520,508,590,522,640);p.bezierCurveTo(530,672,543,692,537,724);
+    p.bezierCurveTo(531,764,517,806,500,850);p.bezierCurveTo(...q(476,920),...q(452,985),...q(430,1050));};
+  const ci=Math.cos(rad(-ap)),ni=Math.sin(rad(-ap)), w=(x,y)=>[625+(x-625)*ci-(y-985)*ni,985+(x-625)*ni+(y-985)*ci]; // extremo unido al índice
+  const web=p=>p.bezierCurveTo(...q(...A1),...w(...B1),...w(...B));
+  const mano=new Path2D(); izq(mano); mano.lineTo(...q(...A)); web(mano); mano.lineTo(664,1334);
+  for(let i=0;i<N_DEDOS.length;i+=6) mano.bezierCurveTo(...N_DEDOS.slice(i,i+6)); mano.closePath();
+  const borde=new Path2D(); izq(borde);
+  const membrana=new Path2D(); membrana.moveTo(...q(...A)); web(membrana);
+  return memoria[m]={mano,borde,membrana};
+}
+
+const indice  = P('M548 958C592 1030 622 1130 626 1220C628 1270 624 1310 618 1346L652 1362C668 1290 704 1220 712 1130C712 1080 704 1030 696 990Z');
+const manga   = P('M396 762L309 556C322 400 440 290 590 290C632 292 664 306 668 338C716 416 792 490 778 590C776 556 768 528 752 510C728 494 700 490 662 490C556 494 486 600 396 762Z');
+
+// línea con grosor variable, como el trazo original
+function trazo(a,b,c,d,w0,w1,w2){
+  const L=[],R=[],N=26;
+  for(let i=0;i<=N;i++){
+    const t=i/N,u=1-t;
+    const f=k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k];
+    const g=k=>3*u*u*(b[k]-a[k])+6*u*t*(c[k]-b[k])+3*t*t*(d[k]-c[k]);
+    const dx=g(0),dy=g(1),m=Math.hypot(dx,dy)||1;
+    const w=(u*u*w0+2*u*t*w1+t*t*w2)/2;
+    L.push([f(0)-dy/m*w,f(1)+dx/m*w]);R.push([f(0)+dy/m*w,f(1)-dx/m*w]);
+  }
+  const p=new Path2D(); [...L,...R.reverse()].forEach((q,i)=>i?p.lineTo(...q):p.moveTo(...q)); p.closePath();
+  const e=(q,w)=>{p.moveTo(q[0]+w/2,q[1]);p.arc(q[0],q[1],w/2,0,2*Math.PI,true)}; e(a,w0); e(d,w2);
+  return p;
+}
+const lineaIndIzq = trazo([548,958],[596,1030],[628,1150],[625,1320],25,42,24);
+const lineaIndDer = trazo([696,1000],[704,1080],[732,1150],[668,1336],14,42,24);
+const lineaMedio  = trazo([791,978],[790,1090],[820,1150],[752,1288],22,38,24);
+const lineaAnular = trazo([846,990],[836,1080],[874,1120],[826,1218],12,30,22);
+
+let g;
+function linea(p,w){g.lineWidth=w;g.stroke(p)}
+function circ(x,y,r,w,relleno){
+  g.beginPath();g.arc(x,y,r,0,7);
+  if(relleno){g.fillStyle=relleno;g.fill()}
+  if(w){g.lineWidth=w;g.stroke()}
+}
+function girar(a,x,y){g.translate(x,y);g.rotate(rad(a));g.translate(-x,-y)}
+
+// piezas del motivo: forro del puño, manga, aro y mano
+function pieForro(){ g.fillStyle=TINTA; g.fill(creciente); g.fill(interior); g.fillStyle=FONDO; g.fill(forro); }
+function pieManga(){ g.fillStyle=FONDO; g.fill(manga); linea(manga,25); circ(388,612,27,18,FONDO); }
+function pieBola(){ circ(BOLA[0],BOLA[1],RB,WB,FONDO); }
+function pieMano(f){
+  const S=silueta(f);
+  g.fillStyle=FONDO; g.fill(S.mano);
+  linea(S.membrana,WB); linea(contorno,30); linea(S.borde,29);
+  g.fillStyle=TINTA; g.fill(lineaMedio); g.fill(lineaAnular);
+  // anillo
+  g.fillStyle=TINTA; g.fillRect(712,1098,40,24);
+  circ(768,1106,40,0,TINTA); circ(768,1106,23,0,FONDO); circ(768,1106,15,0,TINTA); circ(768,1106,6,0,FONDO);
+  // uña del pulgar
+  g.save(); girar(f*8,512,830);
+  g.save(); g.translate(406,1086); g.rotate(rad(33));
+  g.beginPath(); g.ellipse(0,0,19,42,0,0,7); g.fillStyle=FONDO; g.fill(); g.lineWidth=20; g.stroke(); g.restore();
+  g.restore();
+  // índice
+  g.save(); girar(-f*8,625,985);
+  g.fillStyle=FONDO; g.fill(indice);
+  g.fillStyle=TINTA; g.fill(lineaIndIzq); g.fill(lineaIndDer);
+  g.lineWidth=9; g.beginPath(); g.moveTo(663,1182); g.lineTo(680,1182); g.stroke();
+  g.save(); g.translate(633,1358); g.rotate(rad(22));
+  g.beginPath(); g.ellipse(0,0,20,25,0,0,7); g.fillStyle=FONDO; g.fill(); g.lineWidth=20; g.stroke(); g.restore();
+  g.restore();
+}
+
+/* ========= MOVIMIENTO ========= */
+const SUELTA=.34, ATRAPA={d:.50,u:.62};   // fracciones del ciclo
+// curva cúbica por puntos clave [t, valor, pendiente]: velocidad continua, sin saltos
+function curva(K,t){
+  let i=0; while(i<K.length-2&&t>K[i+1][0])i++;
+  const [t0,v0,m0]=K[i],[t1,v1,m1]=K[i+1],h=t1-t0,s=Math.min(1,Math.max(0,(t-t0)/h)),s2=s*s,s3=s2*s;
+  return v0*(2*s3-3*s2+1)+h*m0*(s3-2*s2+s)+v1*(3*s2-2*s3)+h*m1*(s3-s2);
+}
+const ANG={},DED={};
+for(const k of ['u','d']){
+  const c=ATRAPA[k];
+  ANG[k]=[[0,0,0],[.13,-.2,0],[SUELTA,.9,4.2],[SUELTA+.07,1.04,0],[c,.97,-.3],[c+.27,-.05,0],[1,0,0]];
+  DED[k]=[[0,0,0],[SUELTA-.035,0,0],[SUELTA+.05,1,0],[c-.05,1,0],[c+.025,0,0],[1,0,0]];
+}
+const pose=(k,t)=>({a:GIRO*curva(ANG[k],t),f:curva(DED[k],t)});
+function agarre(h,a){ // centro del aro cuando la mano lo sostiene
+  let x=(BOLA[0]-O[0])*ESC,y=(BOLA[1]-O[1])*ESC; const s=h.up?-1:1,c=Math.cos(rad(a)),n=Math.sin(rad(a));
+  return [h.x+s*(x*c-y*n),h.y+s*(x*n+y*c)];
+}
+const mod=t=>((t%1)+1)%1;
+
+
+/* ========= RENDER =========
+   El patrón se repite cada PX en horizontal: se dibuja UNA franja vectorial
+   y se copia a lo ancho. Mismo resultado, mucho menos trabajo por cuadro. */
+const cv=document.getElementById('c'), lienzo=cv.getContext('2d',{alpha:false});
+const franja=document.createElement('canvas'), fr=franja.getContext('2d',{alpha:false});
+const fijo=document.createElement('canvas');
+let manos=[],E=1,oy=0,ini=0,dpr=1,tope=2;
+function medir(){
+  dpr=Math.min(tope,devicePixelRatio||1);
+  const w=cv.width=Math.round(innerWidth*dpr), h=cv.height=Math.round(innerHeight*dpr);
+  // ancho de franja en píxeles enteros, para que las copias calcen sin costuras
+  const W=Math.round(PX*Math.min(h/ALTO,w/ANCHO)); E=W/PX;
+  franja.width=fijo.width=W; franja.height=fijo.height=h;
+  oy=(h/E-ALTO)/2;
+  ini=Math.round((w-ANCHO*E)/2)%W; if(ini>0) ini-=W;
+
+  manos=[];
+  const ny=Math.ceil(oy/PY)+2, enY=y=>y>-oy-175&&y<ALTO+oy+175;
+  const suma=(kk,x,y,sk,sx,sy)=>{
+    const m={up:kk==='u',k:kk,x,y}, s={up:sk==='u',x:sx,y:sy};
+    m.ve=enY(y)&&x>-95&&x<PX+95;
+    m.A=agarre(m,pose(kk,SUELTA).a); m.B=agarre(s,pose(sk,ATRAPA[sk]).a); // salida y llegada del vuelo
+    m.llega=ATRAPA[sk]+(sy-y)*CASCADA;
+    m.vuela=(enY(m.A[1])||enY(m.B[1]))&&Math.max(m.A[0],m.B[0])>-30&&Math.min(m.A[0],m.B[0])<PX+30;
+    if(m.ve||m.vuela) manos.push(m);
+  };
+  for(const q of CADENAS) for(let i=-2;i<=2;i++) for(let j=-ny;j<=ny+3;j++){
+    const X=i*PX,Y=j*PY,ux=q.u[0]+X,uy=q.u[1]+Y,dx=q.d[0]+X,dy=q.d[1]+Y;
+    suma('u',ux,uy,'d',dx,dy); suma('d',dx,dy,'u',ux,uy+PY); // zigzag: derecha, izquierda, derecha...
+  }
+  // los aros grandes no se mueven: se pintan una sola vez
+  g=fijo.getContext('2d',{alpha:false}); g.fillStyle=FONDO; g.fillRect(0,0,W,h); g.fillStyle=TINTA;
+  for(const m of manos) if(m.ve){ coloca(m,0); g.fill(aro,'evenodd'); }
+  g=fr;
+}
+function coloca(h,a){ // coordenadas del motivo, girado "a" grados sobre el centro del puño
+  const e=E*ESC*(h.up?-1:1), r=rad(a), c=Math.cos(r)*e, n=Math.sin(r)*e;
+  g.setTransform(c,n,-n,c, E*h.x-O[0]*c+O[1]*n, E*(h.y+oy)-O[0]*n-O[1]*c);
+}
+function bola(x,y){
+  if(x<-30||x>PX+30) return;
+  const e=E*ESC; g.setTransform(e,0,0,e,E*x-BOLA[0]*e,E*(y+oy)-BOLA[1]*e); pieBola();
+}
+function cuadro(seg){
+  g=fr; g.setTransform(1,0,0,1,0,0); g.drawImage(fijo,0,0);
+  g.strokeStyle=TINTA; g.lineCap=g.lineJoin='round';
+  const T=seg/CICLO;
+  for(const h of manos){
+    const t=h.t=mod(T-h.y*CASCADA);
+    if(h.ve){ h.p=pose(h.k,t); if(t<SUELTA||t>=ATRAPA[h.k]) bola(...agarre(h,h.p.a)); }
+    if(h.vuela&&t>=SUELTA&&t<h.llega){ // vuelo en línea recta de mano a mano
+      const e=(t-SUELTA)/(h.llega-SUELTA);
+      bola(h.A[0]+(h.B[0]-h.A[0])*e,h.A[1]+(h.B[1]-h.A[1])*e);
+    }
+  }
+  for(const h of manos) if(h.ve){
+    coloca(h,h.p.a*.8); pieForro();
+    coloca(h,h.p.a);    pieMano(h.p.f);
+    coloca(h,h.p.a*.8); pieManga();
+  }
+  for(let x=ini;x<cv.width;x+=franja.width) lienzo.drawImage(franja,x,0);
+}
+medir();
+const quieto=matchMedia('(prefers-reduced-motion: reduce)');
+let reloj=0,antes=0,id=0,n=0,suma=0,visible=true;
+function bucle(ms){
+  const dt=antes?ms-antes:0; antes=ms;
+  reloj+=Math.min(dt,50)/1000; // si el equipo se traba, continúa sin saltos
+  cuadro(reloj);
+  // si el equipo va justo, baja la resolución antes que la fluidez
+  if(dt&&dt<200){ suma+=dt; if(++n===90){ if(suma/n>22&&dpr>1){ tope=Math.max(1,dpr-.5); medir(); } n=suma=0; } }
+  id=requestAnimationFrame(bucle);
+}
+function estado(){ // solo gasta recursos cuando se está viendo
+  cancelAnimationFrame(id); id=0; antes=n=suma=0;
+  if(quieto.matches){ cuadro(0); return; }
+  if(visible&&!document.hidden) id=requestAnimationFrame(bucle);
+}
+let esp=0;
+addEventListener('resize',()=>{ clearTimeout(esp); esp=setTimeout(()=>{ medir(); cuadro(reloj); },120); });
+document.addEventListener('visibilitychange',estado);
+quieto.addEventListener('change',estado);
+new IntersectionObserver(e=>{ visible=e[e.length-1].isIntersecting; estado(); }).observe(cv);
+cuadro(0); estado();
+</script>
+</body>
+</html>
